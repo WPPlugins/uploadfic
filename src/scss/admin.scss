@@ -1,0 +1,30 @@
+@import "components/variables";
+@import "components/helpers";
+@import "components/settings";
+@import "components/dashboard";
+
+.uploadfic-review-notice {
+  border-left-color: $color_primary;
+
+  p {
+    padding: 0;
+    margin: 4px 0;
+  }
+
+  .notice-btns {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+
+    a {
+      color: $color_primary;
+
+      &.button-secondary {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0 5px;
+      }
+    }
+  }
+}

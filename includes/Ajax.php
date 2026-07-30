@@ -1,0 +1,86 @@
+<?php
+
+namespace UPLOADFIC;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Ajax
+ * @since 1.0.0
+ */
+class Ajax
+{
+
+    private static $instance = null;
+
+    public function __construct()
+    {
+        add_action('wp_ajax_uploadfic_get_settings', array($this, 'get_settings'));
+        add_action('wp_ajax_uploadfic_save_settings', array($this, 'save_settings'));
+    }
+
+    /**
+     * Get Settings
+     * @since 1.0.0
+     */
+    public function get_settings()
+    {
+        // Check nonce
+        if (!check_ajax_referer('uploadfic', 'nonce', false)) {
+            wp_send_json_error(__('Invalid nonce', 'uploadfic'));
+        }
+        // Check permission
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(__('You do not have permission to get tables', 'uploadfic'));
+        }
+
+        $data = get_option('uploadfic_settings');
+
+        // check data is array
+        $data = !empty($data) ? $data : [];
+
+        wp_send_json_success([
+            'data' => $data,
+        ]);
+    }
+
+    /**
+     * Save Settings
+     *
+     * @return void
+     */
+    public function save_settings()
+    {
+        // Check nonce
+        if (!check_ajax_referer('uploadfic', 'nonce', false)) {
+            wp_send_json_error(__('Invalid nonce', 'uploadfic'));
+        }
+        // Check permission
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(__('You do not have permission to get tables', 'uploadfic'));
+        }
+
+        $data = ! empty($_POST['data']) ? uploadfic_sanitize_array($_POST['data']) : [];
+
+        if (empty($data)) {
+            wp_send_json_error();
+            return;
+        }
+
+        update_option('uploadfic_settings', $data);
+        wp_send_json_success('Success');
+    }
+
+    public static function instance()
+    {
+        if (null === self::$instance) {
+            self::$instance = new self;
+        }
+
+        return self::$instance;
+    }
+}
+
+Ajax::instance();

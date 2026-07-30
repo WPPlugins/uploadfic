@@ -1,0 +1,655 @@
+.ua-swal {
+  z-index: 99999 !important;
+}
+.ua-swal .swal2-close:focus {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.ua-swal .swal2-deny,
+.ua-swal .swal2-cancel {
+  background-color: #f08080 !important;
+}
+.ua-swal .swal2-input {
+  width: auto !important;
+}
+.ua-swal .swal2-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.ua-swal:not(.eacf7-feedback-swal) .swal2-title {
+  color: #333;
+}
+.ua-swal .swal2-html-container {
+  font-size: 1rem;
+  color: #555;
+}
+.ua-swal .swal2-textarea:focus {
+  border-color: #ddd !important;
+  box-shadow: none !important;
+}
+
+.toplevel_page_uploadfic .menu-top img {
+  width: 27px;
+  height: 27px;
+}
+
+#uploadfic-settings .uploadfic-settings-wrap .ua-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eaeaea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  margin: 15px 20px 15px 0;
+  top: 32px;
+  z-index: 9;
+}
+#uploadfic-settings .uploadfic-settings-wrap .ua-app-header .header-title {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+#uploadfic-settings .uploadfic-settings-wrap .ua-app-header .header-title img {
+  width: 35px;
+  margin-right: 10px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .ua-app-header .header-title span {
+  font-size: 24px;
+  font-weight: 600;
+  margin-right: 15px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .ua-app-header .header-actions .ua-btn .dashicons {
+  margin-right: 5px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-start;
+  margin-right: 20px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content .uploadfic-settings-menu {
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+  width: 20%;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 120px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item {
+  cursor: pointer;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eaeaea;
+  color: #5c637e;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+  gap: 5px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item.active, #uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item:hover {
+  background-color: #004bcb;
+  color: #fff;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item i {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content {
+  display: flex !important;
+  flex-direction: column;
+  margin: 0;
+  border-radius: 0;
+  background: #fff;
+  flex: 1;
+  padding: 15px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #eaeaea;
+  padding: 10px 0 15px 0;
+  width: 100%;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content-header i {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content-header span {
+  font-size: 18px;
+  font-weight: 600;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content {
+  width: 100%;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin-bottom: 3rem;
+  gap: 10px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item {
+  padding: 20px;
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  display: flex;
+  flex-direction: column;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  justify-content: space-between;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap .icon-wrapper {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap .icon-wrapper.active {
+  background: linear-gradient(135deg, #004bcb, #008dd5);
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap .icon-wrapper.active svg circle,
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap .icon-wrapper.active svg path,
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap .icon-wrapper.active svg rect {
+  stroke: #fff;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap .icon-wrapper .file-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #4b5563;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-header-wrap h3 {
+  margin: 0;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-content {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-content .item-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-content .item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-content .item-details .detail-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+  min-width: 80px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-content .item-details .detail-value {
+  color: #374151;
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+  background: #f9fafb;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  display: inline-block;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-content .detail-row {
+  display: flex;
+  overflow: hidden;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  margin: 0;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-status .status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-status .status-badge.status-enabled {
+  background: rgb(0, 75.0942118227, 203.255);
+  color: #fff;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-status .status-badge.status-disabled {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item .item-status .category-tag {
+  padding: 0.25rem 0.5rem;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-content-wrap .settings-field-content-item h3 {
+  margin-top: 0;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content button {
+  width: -moz-max-content;
+  width: max-content;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content button.is-pressed {
+  background: #004bcb;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content button.is-pressed:focus {
+  box-shadow: none;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .export-btn {
+  background: #004bcb;
+  color: #fff;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .reset-btn {
+  color: #fff;
+  background-color: red;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .ua-select-control {
+  width: 350px;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .ua-select-control .components-input-control__backdrop {
+  width: 350px;
+  border-color: #008dd5;
+  box-shadow: 0 0 0 0.5px #008dd5;
+}
+#uploadfic-settings .uploadfic-settings-wrap .uploadfic-settings-loader {
+  margin: 0 auto;
+}
+
+.settings-content {
+  flex: 1;
+  padding: 0;
+}
+.settings-content .settings-field {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  background: #fff;
+  border-radius: 0px;
+  padding: 20px 20px;
+  border-bottom: 1px solid #eee;
+}
+.settings-content .settings-field:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.settings-content .settings-field-label {
+  width: 180px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 30px;
+  line-height: 1.5;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.settings-content .settings-field-label:after {
+  content: ":";
+  margin-left: auto;
+}
+.settings-content .settings-field-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.settings-content .settings-field-content .inline {
+  display: flex;
+  gap: 20px;
+}
+.settings-content .settings-field-content .inline input {
+  width: -moz-max-content;
+  width: max-content;
+}
+.settings-content .settings-field-content input {
+  width: 350px !important;
+}
+.settings-content .settings-field-content input + div {
+  max-width: 350px;
+}
+.settings-content .settings-field-content .uf-color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.settings-content .settings-field-content .uf-color-picker-wrapper .uf-color-picker-holder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #000;
+}
+.settings-content .settings-field-content .uf-color-picker-wrapper input[type=text] {
+  width: 100px !important;
+}
+.settings-content .settings-field-content .ua-radio-group {
+  margin-bottom: 10px;
+}
+.settings-content .settings-field-content .ua-radio-group + .ua-upload-btn {
+  margin-bottom: 8px;
+}
+.settings-content .settings-field-content .ua-number-control {
+  height: 45px;
+}
+.settings-content .settings-field-content .ua-select-control {
+  width: 350px;
+}
+.settings-content .settings-field-content .ua-url input {
+  height: 45px !important;
+}
+.settings-content .settings-field-content .settings-field-upload {
+  position: relative;
+  width: 100px;
+}
+.settings-content .settings-field-content .ua-upload-btn {
+  width: -moz-max-content;
+  width: max-content;
+}
+.settings-content .settings-field-content.disabled button,
+.settings-content .settings-field-content.disabled .cf7e-select,
+.settings-content .settings-field-content.disabled .components-form-toggle {
+  opacity: 0.5;
+}
+
+.ua-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 0.875rem;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  background: #004bcb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  gap: 5px;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.uploadfic-getting-started-wrap .uploadfic-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  background: #004bcb;
+  padding: 30px 45px;
+  border-bottom: 1px solid #eaeaea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 15px 20px 15px 0;
+  top: 32px;
+  z-index: 9;
+}
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-logo img,
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-title img {
+  width: 100%;
+  border: 1px dashed #fff;
+}
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-logo h2,
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-logo span,
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-title h2,
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-title span {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  margin-right: 15px;
+}
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-logo p,
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-title p {
+  color: #fff;
+  font-size: 16px;
+}
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-logo .btn,
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-title .btn {
+  border: 1px solid #4087ff;
+  border-radius: 50px;
+  background: #4087ff;
+  width: -moz-max-content;
+  width: max-content;
+  padding: 15px 20px;
+  margin-bottom: 24px;
+  border-radius: 30px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+.uploadfic-getting-started-wrap .uploadfic-app-header .header-actions .ua-btn .dashicons {
+  margin-right: 5px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-start;
+  margin-right: 20px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content .uploadfic-settings-menu {
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+  width: 20%;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  top: 120px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item {
+  cursor: pointer;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eaeaea;
+  color: #5c637e;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+  gap: 5px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item.active, .uploadfic-getting-started-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item:hover {
+  background-color: #004bcb;
+  color: #fff;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content .uploadfic-settings-menu .uploadfic-settings-menu-item i {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content {
+  display: flex !important;
+  flex-direction: column;
+  margin: 0;
+  border-radius: 0;
+  background: #fff;
+  flex: 1;
+  padding: 15px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #eaeaea;
+  padding: 10px 0 15px 0;
+  width: 100%;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content-header i {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content-header span {
+  font-size: 18px;
+  font-weight: 600;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content {
+  width: 100%;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content.changelog .accordion-header {
+  gap: 15px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content.changelog .accordion-header .version {
+  background: #004bcb;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content.changelog .accordion-header i {
+  margin-left: auto;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content h2 {
+  font-size: 2em;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item {
+  margin-bottom: 20px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item.active .accordion-body {
+  display: block;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-header {
+  background-color: #bed6ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  cursor: pointer;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-body {
+  border: 1px solid #bed6ff;
+  padding: 0 15px;
+  display: none;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-body p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-body p i {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 7px;
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  padding: 5px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-body .new i.dashicons-plus-alt2 {
+  background-color: #004bcb;
+  color: #fff;
+  border-radius: 50px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-body .fix i.dashicons-yes {
+  background-color: #2fb44b;
+  color: #fff;
+  border-radius: 50px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .accordion-item .accordion-body .enhancement i.dashicons-star-filled {
+  background-color: #f5a623;
+  color: #fff;
+  border-radius: 50px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 30px;
+  gap: 30px;
+  margin-bottom: 32px;
+  border-radius: 15px;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-row.bg-10 {
+  background-color: #e8f0ff;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-row.bg-9 {
+  background-color: #bed6ff;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-row.bg-8 {
+  background-color: #94bbff;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-row.bg-7 {
+  background-color: #6aa1ff;
+}
+.uploadfic-getting-started-wrap .uploadfic-settings-content > .uploadfic-settings-content > .settings-content .settings-row .settings-col {
+  flex: 1;
+}
+
+.uploadfic-review-notice {
+  border-left-color: #004bcb;
+}
+.uploadfic-review-notice p {
+  padding: 0;
+  margin: 4px 0;
+}
+.uploadfic-review-notice .notice-btns {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+.uploadfic-review-notice .notice-btns a {
+  color: #004bcb;
+}
+.uploadfic-review-notice .notice-btns a.button-secondary {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0 5px;
+}

@@ -1,0 +1,54 @@
+.ua-swal {
+  z-index: 99999 !important;
+
+  .swal2-close {
+    &:focus {
+      background: transparent;
+      color: inherit;
+      box-shadow: none;
+    }
+  }
+
+  .swal2-deny,
+  .swal2-cancel {
+    background-color: #f08080 !important;
+  }
+
+  .swal2-input {
+    width: auto !important;
+  }
+
+  // Title
+  .swal2-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  &:not(.eacf7-feedback-swal) {
+    .swal2-title {
+      color: #333;
+    }
+  }
+
+  // Text
+  .swal2-html-container {
+    font-size: 1rem;
+    color: #555;
+  }
+
+  .swal2-textarea {
+    &:focus {
+      border-color: #ddd !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+.toplevel_page_uploadfic {
+  .menu-top {
+    img {
+      width: 27px;
+      height: 27px;
+    }
+  }
+}

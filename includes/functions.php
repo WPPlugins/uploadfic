@@ -1,0 +1,166 @@
+<?php
+
+if(! defined('ABSPATH')) exit;
+
+/**
+ * Get Uploadfic settings
+ *
+ * @param string $key
+ * @param string $default
+ * @return void
+ */
+function uploadfic_get_settings($key = null, $default = null)
+{
+
+    $settings = get_option('uploadfic_settings');
+
+    if ($key === null) {
+        return $settings;
+    }
+
+    return isset($settings[$key]) ? $settings[$key] : $default;
+}
+
+
+function uploadfic_get_mime_types()
+{
+    return [
+        [
+            'desc' => __('SVG Image', 'uploadfic'),
+            'mime' => 'image/svg+xml',
+            'ext' => 'svg',
+            'category' => 'image',
+        ],
+        [
+            'desc' => __('Android Package', 'uploadfic'),
+            'mime' => 'application/vnd.android.package-archive',
+            'ext' => 'apk',
+            'category' => 'executable',
+        ],
+        [
+            'desc' => __('Dts Image', 'uploadfic'),
+            'mime' => 'image/jpeg',
+            'ext' => 'dts',
+            'category' => 'image',
+        ],
+        [
+            'desc' => __('JSON File', 'uploadfic'),
+            'mime' => 'application/json',
+            'ext' => 'json',
+            'category' => 'code',
+        ],
+        [
+            'desc' => __('Cabinet File', 'uploadfic'),
+            'mime' => 'application/vnd.ms-cab-compressed',
+            'ext' => 'cab',
+            'category' => 'archive',
+        ],
+        [
+            'desc' => __('Word Macro-Enabled Document', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'ext' => 'docm',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('Word Template', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'ext' => 'dotx',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('Excel Binary Workbook', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'ext' => 'xlsb',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('Excel Macro-Enabled Workbook', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'ext' => 'xlsm',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('Excel Template', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'ext' => 'xltx',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('PowerPoint Template', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'ext' => 'potx',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('PowerPoint Add-in', 'uploadfic'),
+            'mime' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'ext' => 'ppam',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('RAR Archive', 'uploadfic'),
+            'mime' => 'application/x-rar',
+            'ext' => 'rar',
+            'category' => 'archive',
+        ],
+        [
+            'desc' => __('Access Database', 'uploadfic'),
+            'mime' => 'application/x-msaccess',
+            'ext' => 'mdb',
+            'category' => 'data',
+        ],
+        [
+            'desc' => __('Project Plan', 'uploadfic'),
+            'mime' => 'application/vnd.ms-office',
+            'ext' => 'mpp',
+            'category' => 'document',
+        ],
+        [
+            'desc' => __('QuickTime Video', 'uploadfic'),
+            'mime' => 'video/quicktime',
+            'ext' => 'qt',
+            'category' => 'video',
+        ],
+        [
+            'desc' => __('MPEG Video', 'uploadfic'),
+            'mime' => 'video/mpeg',
+            'ext' => 'mpe',
+            'category' => 'video',
+        ],
+        [
+            'desc' => __('Tab-Separated Values', 'uploadfic'),
+            'mime' => 'text/plain',
+            'ext' => 'tsv',
+            'category' => 'data',
+        ],
+        [
+            'desc' => __('Flash Movie', 'uploadfic'),
+            'mime' => 'application/x-shockwave-flash',
+            'ext' => 'swf',
+            'category' => 'video',
+        ],
+    ];
+}
+
+function uploadfic_sanitize_array($array)
+{
+    foreach ($array as $key => &$value) {
+        if (is_array($value)) {
+            $value = uploadfic_sanitize_array($value);
+        } elseif (in_array($value, ['true', 'false'])) {
+            $value = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+        } elseif (is_numeric($value)) {
+            if (strpos($value, '.') !== false) {
+                $value = floatval($value);
+            } elseif (filter_var($value, FILTER_VALIDATE_INT) !== false && $value <= PHP_INT_MAX) {
+                $value = intval($value);
+            } else {
+                // Keep large integers or non-integer values as string
+                $value = sanitize_text_field($value);
+            }
+        } else {
+            $value = wp_kses_post($value);
+        }
+    }
+    return $array;
+}
