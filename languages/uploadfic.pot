@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-30T01:30:17+00:00\n"
+"POT-Creation-Date: 2026-08-22T00:44:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: uploadfic\n"
@@ -59,80 +59,85 @@ msgstr ""
 msgid "You do not have permission to get tables"
 msgstr ""
 
-#: includes/functions.php:29
+#: includes/functions.php:30
 msgid "SVG Image"
 msgstr ""
 
-#: includes/functions.php:35
+#: includes/functions.php:36
 msgid "Android Package"
 msgstr ""
 
-#: includes/functions.php:41
+#: includes/functions.php:42
 msgid "Dts Image"
 msgstr ""
 
-#: includes/functions.php:47
+#: includes/functions.php:48
 msgid "JSON File"
 msgstr ""
 
-#: includes/functions.php:53
+#: includes/functions.php:54
 msgid "Cabinet File"
 msgstr ""
 
-#: includes/functions.php:59
+#: includes/functions.php:60
 msgid "Word Macro-Enabled Document"
 msgstr ""
 
-#: includes/functions.php:65
+#: includes/functions.php:66
 msgid "Word Template"
 msgstr ""
 
-#: includes/functions.php:71
+#: includes/functions.php:72
 msgid "Excel Binary Workbook"
 msgstr ""
 
-#: includes/functions.php:77
+#: includes/functions.php:78
 msgid "Excel Macro-Enabled Workbook"
 msgstr ""
 
-#: includes/functions.php:83
+#: includes/functions.php:84
 msgid "Excel Template"
 msgstr ""
 
-#: includes/functions.php:89
+#: includes/functions.php:90
 msgid "PowerPoint Template"
 msgstr ""
 
-#: includes/functions.php:95
+#: includes/functions.php:96
 msgid "PowerPoint Add-in"
 msgstr ""
 
-#: includes/functions.php:101
+#: includes/functions.php:102
 msgid "RAR Archive"
 msgstr ""
 
-#: includes/functions.php:107
+#: includes/functions.php:108
 msgid "Access Database"
 msgstr ""
 
-#: includes/functions.php:113
+#: includes/functions.php:114
 msgid "Project Plan"
 msgstr ""
 
-#: includes/functions.php:119
+#: includes/functions.php:120
 msgid "QuickTime Video"
 msgstr ""
 
-#: includes/functions.php:125
+#: includes/functions.php:126
 msgid "MPEG Video"
 msgstr ""
 
-#: includes/functions.php:131
+#: includes/functions.php:132
 msgid "Tab-Separated Values"
 msgstr ""
 
-#: includes/functions.php:137
+#: includes/functions.php:138
 msgid "Flash Movie"
+msgstr ""
+
+#. translators: 1: configured limit, 2: actual server limit
+#: includes/Hooks.php:120
+msgid "Uploadfic: your configured upload limit (%1$s) exceeds what this server currently allows (%2$s). Update upload_max_filesize and post_max_size in php.ini, and any web server body-size limit (Apache LimitRequestBody / mod_security SecRequestBodyLimit, or Nginx client_max_body_size), then reload the server."
 msgstr ""
 
 #: assets/js/admin.js:25
@@ -143,10 +148,34 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: assets/js/admin.js:541
+#: assets/js/admin.js:513
+msgid "Upload Max File Size Settings"
+msgstr ""
+
+#: assets/js/admin.js:519
+msgid "Enable/Disable Max File Size"
+msgstr ""
+
+#: assets/js/admin.js:530
+msgid "Enable or disable the max file size limit."
+msgstr ""
+
+#: assets/js/admin.js:534
+msgid "Upload Size Limit"
+msgstr ""
+
+#: assets/js/admin.js:538
+msgid "ex: 100"
+msgstr ""
+
+#: assets/js/admin.js:546
+msgid "Maximum file size that users can upload. Supported formats: MB or GB."
+msgstr ""
+
+#: assets/js/admin.js:637
 msgid "Settings saved successfully."
 msgstr ""
 
-#: assets/js/admin.js:552
+#: assets/js/admin.js:648
 msgid "Settings Reset successfully."
 msgstr ""

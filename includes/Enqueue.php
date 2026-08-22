@@ -53,6 +53,8 @@ class Enqueue
 			'isPro'     	=> false,
 			'isLoggedIn'	=> is_user_logged_in(),
 			'data' 			=> get_option('uploadfic_settings'),
+			'userRoles' 	=> wp_roles()->roles,
+			'currentUploadSize' => self::get_current_upload_size(),
 		];
 
 		if (is_admin()) {
@@ -73,6 +75,39 @@ class Enqueue
 		}
 
 		return self::$instance;
+	}
+
+	private static function get_current_upload_size()
+	{
+		$upload_max = ini_get('upload_max_filesize');
+		$post_max   = ini_get('post_max_size');
+
+		$bytes = 0;
+		if (!empty($upload_max)) {
+			$last = strtolower($upload_max[strlen($upload_max) - 1]);
+			switch ($last) {
+				case 'g': $bytes = floatval($upload_max) * 1024 * 1024 * 1024; break;
+				case 'm': $bytes = floatval($upload_max) * 1024 * 1024; break;
+				case 'k': $bytes = floatval($upload_max) * 1024; break;
+				default:  $bytes = floatval($upload_max);
+			}
+		}
+		if (!empty($post_max)) {
+			$last = strtolower($post_max[strlen($post_max) - 1]);
+			switch ($last) {
+				case 'g': $bytes = min($bytes, floatval($post_max) * 1024 * 1024 * 1024); break;
+				case 'm': $bytes = min($bytes, floatval($post_max) * 1024 * 1024); break;
+				case 'k': $bytes = min($bytes, floatval($post_max) * 1024); break;
+				default:  $bytes = min($bytes, floatval($post_max));
+			}
+		}
+
+		if ($bytes >= 1024 * 1024) {
+			return round($bytes / (1024 * 1024)) . 'MB';
+		} elseif ($bytes >= 1024) {
+			return round($bytes / 1024) . 'KB';
+		}
+		return $bytes . ' bytes';
 	}
 }
 

@@ -18,6 +18,11 @@ export default function Content() {
       icon: 'dashicons dashicons-admin-generic',
     },
     {
+      id: 'upload_max_size',
+      title: wp.i18n.__('Upload Max Size', 'mime-upload-anything'),
+      icon: 'dashicons dashicons-upload',
+    },
+    {
       id: 'tools',
       title: wp.i18n.__('Tools', 'mime-upload-anything'),
       icon: 'dashicons dashicons-admin-tools',
@@ -38,7 +43,7 @@ export default function Content() {
       </div>
 
       {tab === 'mimes' && <Mimes />}
-      {/* {tab === 'upload_max_size' && <MaxFileSizeLimit />} */}
+      {tab === 'upload_max_size' && <MaxFileSizeLimit />}
       {tab === 'tools' && <Tools />}
     </div>
   )

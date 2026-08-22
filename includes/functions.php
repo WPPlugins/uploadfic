@@ -1,12 +1,13 @@
 <?php
 
-if(! defined('ABSPATH')) exit;
+if(! defined('ABSPATH')) { exit;
+}
 
 /**
  * Get Uploadfic settings
  *
- * @param string $key
- * @param string $default
+ * @param  string $key
+ * @param  string $default
  * @return void
  */
 function uploadfic_get_settings($key = null, $default = null)
@@ -163,4 +164,51 @@ function uploadfic_sanitize_array($array)
         }
     }
     return $array;
+}
+
+/**
+ * Parse size to bytes
+ *
+ * @param string $input
+ * @return int|false Returns the size in bytes, or false if the input is invalid.
+ */
+function uploadfic_parse_size_to_bytes( $input )
+{
+    $input = trim((string) $input);
+
+    if ($input === '' ) {
+        return false;
+    }
+
+    // Match number + optional unit (KB, MB, GB, K, M, G - case insensitive).
+    if (! preg_match('/^([0-9]*\.?[0-9]+)\s*(KB|MB|GB|K|M|G)?$/i', $input, $m) ) {
+        return false;
+    }
+
+    $number = (float) $m[1];
+    $unit   = isset($m[2]) ? strtoupper($m[2]) : '';
+
+    if ($number <= 0 ) {
+        return false;
+    }
+
+    switch ( $unit ) {
+    case 'GB':
+    case 'G':
+        $bytes = $number * 1024 * 1024 * 1024;
+        break;
+    case 'KB':
+    case 'K':
+        $bytes = $number * 1024;
+        break;
+    case 'MB':
+    case 'M':
+    case '': // No unit given -> assume MB.
+        $bytes = $number * 1024 * 1024;
+        break;
+    default:
+        return false;
+    }
+
+    return (int) round($bytes);
 }

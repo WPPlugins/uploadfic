@@ -2,9 +2,9 @@
 Contributors: pluginfic
 Tags: upload, mime, svg, file upload
 Requires at least: 5.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Uploadfic lets you enable unfiltered uploads in WordPress SVG, Excel, Docs, and 
 = 🔥 Features of Uploadfic =
 📁 **Upload Any File Format** - Effortlessly upload all file formats by selecting or adding custom MIME types.
 🖼️ **Modern Format Support** – Full compatibility with SVG, EXE, ICO, JSON, HTML, and other popular file types.
-🚫 **Bypass Upload Limits ( Coming Soon )** – Override WordPress's default restrictions without touching core files.
+🚫 **Bypass Upload Limits ( New ⚡ )** – Override WordPress's default restrictions without touching core files. It's working based on the server configuration.
 🧰 **Zero Coding Needed** –  Intuitive interface designed for both beginners and advanced users.
 🔐 **Secure Upload Filtering** – Built-in validation to block unsafe or unsupported file uploads.
 ➕ **Custom MIME Type Control ( Coming Soon )** – Easily define and manage your own MIME types with just a few clicks.
@@ -82,6 +82,9 @@ WordPress by default doesn't allow uploading EPUB files. This plugin makes it si
 Support is available for File Upload Types via the WordPress.org support forums.
 
 == Changelog ==
+
+= 1.0.1 =
+* Max file upload limit has been added
 
 = 1.0.0 =
 * Initial version

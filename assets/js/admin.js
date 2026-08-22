@@ -453,6 +453,98 @@ function Tools() {
     className: "description"
   }, wp.i18n.__('Reset all settings to default.', 'mime-upload-anything'))))));
 }
+;// ./src/js/components/Settings/MaxFileSizeLimit.js
+function MaxFileSizeLimit_typeof(o) { "@babel/helpers - typeof"; return MaxFileSizeLimit_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, MaxFileSizeLimit_typeof(o); }
+function MaxFileSizeLimit_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function MaxFileSizeLimit_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? MaxFileSizeLimit_ownKeys(Object(t), !0).forEach(function (r) { MaxFileSizeLimit_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : MaxFileSizeLimit_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function MaxFileSizeLimit_defineProperty(e, r, t) { return (r = MaxFileSizeLimit_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function MaxFileSizeLimit_toPropertyKey(t) { var i = MaxFileSizeLimit_toPrimitive(t, "string"); return "symbol" == MaxFileSizeLimit_typeof(i) ? i : i + ""; }
+function MaxFileSizeLimit_toPrimitive(t, r) { if ("object" != MaxFileSizeLimit_typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != MaxFileSizeLimit_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function MaxFileSizeLimit_slicedToArray(r, e) { return MaxFileSizeLimit_arrayWithHoles(r) || MaxFileSizeLimit_iterableToArrayLimit(r, e) || MaxFileSizeLimit_unsupportedIterableToArray(r, e) || MaxFileSizeLimit_nonIterableRest(); }
+function MaxFileSizeLimit_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function MaxFileSizeLimit_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return MaxFileSizeLimit_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? MaxFileSizeLimit_arrayLikeToArray(r, a) : void 0; } }
+function MaxFileSizeLimit_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function MaxFileSizeLimit_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function MaxFileSizeLimit_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+var MaxFileSizeLimit_useContext = wp.element.useContext;
+var _wp$components = wp.components,
+  Button = _wp$components.Button,
+  ButtonGroup = _wp$components.ButtonGroup,
+  MaxFileSizeLimit_FormToggle = _wp$components.FormToggle,
+  TextControl = _wp$components.TextControl;
+
+function MaxFileSizeLimit() {
+  var _uploadfic = uploadfic,
+    isPro = _uploadfic.isPro,
+    userRoles = _uploadfic.userRoles,
+    currentUploadSize = _uploadfic.currentUploadSize;
+  var _useContext = MaxFileSizeLimit_useContext(Contexts_SettingsContext),
+    data = _useContext.data,
+    setData = _useContext.setData;
+  var _ref = data || {},
+    _ref$uploadMaxFileSiz = _ref.uploadMaxFileSizeLimitStatus,
+    uploadMaxFileSizeLimitStatus = _ref$uploadMaxFileSiz === void 0 ? false : _ref$uploadMaxFileSiz,
+    _ref$uploadMaxFileSiz2 = _ref.uploadMaxFileSizeLimit,
+    uploadMaxFileSizeLimit = _ref$uploadMaxFileSiz2 === void 0 ? '2MB' || 0 : _ref$uploadMaxFileSiz2,
+    _ref$uploadMaxFileSiz3 = _ref.uploadMaxFileSizeByRole,
+    uploadMaxFileSizeByRole = _ref$uploadMaxFileSiz3 === void 0 ? false : _ref$uploadMaxFileSiz3,
+    _ref$uploadMaxFileSiz4 = _ref.uploadMaxFileSizeLimitByRole,
+    uploadMaxFileSizeLimitByRole = _ref$uploadMaxFileSiz4 === void 0 ? {} : _ref$uploadMaxFileSiz4;
+
+  // Get role names from user_roles
+  var roleOptions = [];
+  if (userRoles) {
+    for (var _i = 0, _Object$entries = Object.entries(userRoles); _i < _Object$entries.length; _i++) {
+      var _Object$entries$_i = MaxFileSizeLimit_slicedToArray(_Object$entries[_i], 2),
+        key = _Object$entries$_i[0],
+        info = _Object$entries$_i[1];
+      roleOptions.push({
+        key: key,
+        name: info.name || wp.i18n.__('Role ' + key, 'uploadfic')
+      });
+    }
+  }
+  return /*#__PURE__*/React.createElement("div", {
+    className: "uploadfic-settings-content"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "uploadfic-settings-content-header"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "dashicons dashicons-cloud-upload"
+  }), /*#__PURE__*/React.createElement("span", null, wp.i18n.__('Upload Max File Size Settings', 'uploadfic'))), /*#__PURE__*/React.createElement("div", {
+    className: "settings-content"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "settings-field"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "settings-field-label"
+  }, wp.i18n.__('Enable/Disable Max File Size', 'uploadfic')), /*#__PURE__*/React.createElement("div", {
+    className: "settings-field-content"
+  }, /*#__PURE__*/React.createElement(MaxFileSizeLimit_FormToggle, {
+    checked: uploadMaxFileSizeLimitStatus,
+    onChange: function onChange() {
+      return setData(MaxFileSizeLimit_objectSpread(MaxFileSizeLimit_objectSpread({}, data), {}, {
+        uploadMaxFileSizeLimitStatus: !uploadMaxFileSizeLimitStatus
+      }));
+    }
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "description"
+  }, wp.i18n.__('Enable or disable the max file size limit.', 'uploadfic')))), !!uploadMaxFileSizeLimitStatus && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "settings-field"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "settings-field-label"
+  }, wp.i18n.__('Upload Size Limit', 'uploadfic')), /*#__PURE__*/React.createElement("div", {
+    className: "settings-field-content"
+  }, /*#__PURE__*/React.createElement(TextControl, {
+    value: uploadMaxFileSizeLimit,
+    placeholder: wp.i18n.__('ex: 100', 'uploadfic'),
+    onChange: function onChange(value) {
+      return setData(MaxFileSizeLimit_objectSpread(MaxFileSizeLimit_objectSpread({}, data), {}, {
+        uploadMaxFileSizeLimit: value
+      }));
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "has-form-tip"
+  }, wp.i18n.__('Maximum file size that users can upload. Supported formats: MB or GB.', 'uploadfic')))))));
+}
 ;// ./src/js/components/Settings/Content.js
 function Content_slicedToArray(r, e) { return Content_arrayWithHoles(r) || Content_iterableToArrayLimit(r, e) || Content_unsupportedIterableToArray(r, e) || Content_nonIterableRest(); }
 function Content_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -479,6 +571,10 @@ function Content() {
     title: wp.i18n.__('Mimes', 'mime-upload-anything'),
     icon: 'dashicons dashicons-admin-generic'
   }, {
+    id: 'upload_max_size',
+    title: wp.i18n.__('Upload Max Size', 'mime-upload-anything'),
+    icon: 'dashicons dashicons-upload'
+  }, {
     id: 'tools',
     title: wp.i18n.__('Tools', 'mime-upload-anything'),
     icon: 'dashicons dashicons-admin-tools'
@@ -500,7 +596,7 @@ function Content() {
     }, /*#__PURE__*/React.createElement("i", {
       className: icon
     }), title);
-  })), tab === 'mimes' && /*#__PURE__*/React.createElement(Mimes, null), tab === 'tools' && /*#__PURE__*/React.createElement(Tools, null));
+  })), tab === 'mimes' && /*#__PURE__*/React.createElement(Mimes, null), tab === 'upload_max_size' && /*#__PURE__*/React.createElement(MaxFileSizeLimit, null), tab === 'tools' && /*#__PURE__*/React.createElement(Tools, null));
 }
 ;// ./src/js/components/Settings.js
 function Settings_typeof(o) { "@babel/helpers - typeof"; return Settings_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, Settings_typeof(o); }
