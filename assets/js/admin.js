@@ -27,7 +27,9 @@ function Header() {
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "ua-btn save-btn",
-    onClick: handleSaveSettings
+    onClick: function onClick() {
+      return handleSaveSettings();
+    }
   }, loading && /*#__PURE__*/React.createElement(Spinner, null), /*#__PURE__*/React.createElement("span", {
     className: "dashicons dashicons-saved"
   }), wp.i18n.__('Save', 'uploadfic'))));
@@ -271,6 +273,72 @@ const FileText = createLucideIcon("file-text", file_text_iconNode);
 
 //# sourceMappingURL=file-text.js.map
 
+;// ./node_modules/lucide-react/dist/esm/icons/plus.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const plus_iconNode = [
+  ["path", { d: "M5 12h14", key: "1ays0h" }],
+  ["path", { d: "M12 5v14", key: "s699le" }]
+];
+const Plus = createLucideIcon("plus", plus_iconNode);
+
+
+//# sourceMappingURL=plus.js.map
+
+;// ./node_modules/lucide-react/dist/esm/icons/pencil.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const pencil_iconNode = [
+  [
+    "path",
+    {
+      d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+      key: "1a8usu"
+    }
+  ],
+  ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
+];
+const Pencil = createLucideIcon("pencil", pencil_iconNode);
+
+
+//# sourceMappingURL=pencil.js.map
+
+;// ./node_modules/lucide-react/dist/esm/icons/trash-2.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const trash_2_iconNode = [
+  ["path", { d: "M3 6h18", key: "d0wm0j" }],
+  ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6", key: "4alrt4" }],
+  ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2", key: "v07s0e" }],
+  ["line", { x1: "10", x2: "10", y1: "11", y2: "17", key: "1uufr5" }],
+  ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
+];
+const Trash2 = createLucideIcon("trash-2", trash_2_iconNode);
+
+
+//# sourceMappingURL=trash-2.js.map
+
 ;// ./src/js/includes/functions.js
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -320,6 +388,7 @@ function truncateMiddle(str) {
 }
 ;// ./src/js/components/Settings/Mimes.js
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -331,6 +400,8 @@ function Mimes_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeo
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return Mimes_arrayLikeToArray(r); }
 function Mimes_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 var Mimes_useContext = wp.element.useContext;
 var FormToggle = wp.components.FormToggle;
 
@@ -340,8 +411,163 @@ function Mimes() {
   var _uploadfic;
   var _useContext = Mimes_useContext(Contexts_SettingsContext),
     data = _useContext.data,
-    setData = _useContext.setData;
-  var mimes = data.mimes;
+    setData = _useContext.setData,
+    handleSaveSettings = _useContext.handleSaveSettings;
+  var mimes = data.mimes || [];
+  var customMimes = data.customMimes || [];
+  var builtinMimes = ((_uploadfic = uploadfic) === null || _uploadfic === void 0 ? void 0 : _uploadfic.mimes) || [];
+  var categories = ['image', 'video', 'audio', 'archive', 'code', 'document', 'data', 'executable', 'other'];
+  var __ = wp.i18n.__;
+  var escapeHtml = function escapeHtml(str) {
+    return String(str !== null && str !== void 0 ? str : '').replace(/[&<>"']/g, function (c) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c];
+    });
+  };
+
+  // Open the add/edit modal. `entry` is the custom type being edited (if any).
+  var openForm = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+      var entry,
+        _yield$Swal$fire,
+        value,
+        nextCustom,
+        base,
+        nextMimes,
+        next,
+        _args = arguments;
+      return _regeneratorRuntime().wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            entry = _args.length > 0 && _args[0] !== undefined ? _args[0] : null;
+            _context.next = 3;
+            return Swal.fire({
+              title: entry ? __('Edit custom MIME type', 'uploadfic') : __('Add custom MIME type', 'uploadfic'),
+              customClass: {
+                container: 'ua-swal',
+                popup: 'ua-mime-modal'
+              },
+              showCloseButton: true,
+              showCancelButton: true,
+              confirmButtonText: entry ? __('Update', 'uploadfic') : __('Add', 'uploadfic'),
+              html: "\n        <input id=\"ua-mime-ext\" class=\"swal2-input\" placeholder=\"".concat(__('Extension (e.g. webp)', 'uploadfic'), "\" value=\"").concat(escapeHtml(entry === null || entry === void 0 ? void 0 : entry.ext), "\">\n        <input id=\"ua-mime-type\" class=\"swal2-input\" placeholder=\"").concat(__('MIME type (e.g. image/webp)', 'uploadfic'), "\" value=\"").concat(escapeHtml(entry === null || entry === void 0 ? void 0 : entry.mime), "\">\n        <input id=\"ua-mime-desc\" class=\"swal2-input\" placeholder=\"").concat(__('Description', 'uploadfic'), "\" value=\"").concat(escapeHtml(entry === null || entry === void 0 ? void 0 : entry.desc), "\">\n        <select id=\"ua-mime-cat\" class=\"swal2-select\">\n          ").concat(categories.map(function (c) {
+                return "<option value=\"".concat(c, "\" ").concat(((entry === null || entry === void 0 ? void 0 : entry.category) || 'other') === c ? 'selected' : '', ">").concat(c, "</option>");
+              }).join(''), "\n        </select>"),
+              focusConfirm: false,
+              preConfirm: function preConfirm() {
+                var ext = document.getElementById('ua-mime-ext').value.trim().replace(/^\./, '').toLowerCase();
+                var mime = document.getElementById('ua-mime-type').value.trim().toLowerCase();
+                var desc = document.getElementById('ua-mime-desc').value.trim();
+                var category = document.getElementById('ua-mime-cat').value;
+                if (!/^[a-z0-9]{1,10}$/.test(ext)) {
+                  Swal.showValidationMessage(__('Extension must be 1-10 letters or numbers.', 'uploadfic'));
+                  return false;
+                }
+                if (!/^[a-z0-9][a-z0-9.+_-]*\/[a-z0-9][a-z0-9.+_-]*$/.test(mime)) {
+                  Swal.showValidationMessage(__('Enter a valid MIME type, e.g. image/webp.', 'uploadfic'));
+                  return false;
+                }
+                var taken = builtinMimes.some(function (m) {
+                  return m.ext === ext;
+                }) || customMimes.some(function (m) {
+                  return m.ext === ext && m.ext !== (entry === null || entry === void 0 ? void 0 : entry.ext);
+                });
+                if (taken) {
+                  Swal.showValidationMessage(__('This extension already exists.', 'uploadfic'));
+                  return false;
+                }
+                return {
+                  ext: ext,
+                  mime: mime,
+                  desc: desc || "".concat(ext.toUpperCase(), " ").concat(__('File', 'uploadfic')),
+                  category: category
+                };
+              }
+            });
+          case 3:
+            _yield$Swal$fire = _context.sent;
+            value = _yield$Swal$fire.value;
+            if (value) {
+              _context.next = 7;
+              break;
+            }
+            return _context.abrupt("return");
+          case 7:
+            nextCustom = entry ? customMimes.map(function (m) {
+              return m.ext === entry.ext ? value : m;
+            }) : [].concat(_toConsumableArray(customMimes), [value]); // New types start enabled; on edit, carry the enabled state over to the new extension.
+            base = entry ? mimes.filter(function (e) {
+              return e !== entry.ext;
+            }) : mimes;
+            nextMimes = !entry || mimes.includes(entry.ext) ? [].concat(_toConsumableArray(base), [value.ext]) : base;
+            next = _objectSpread(_objectSpread({}, data), {}, {
+              customMimes: nextCustom,
+              mimes: nextMimes
+            });
+            setData(next);
+            // Persist right away so the custom type survives a page reload.
+            handleSaveSettings(next);
+          case 13:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return function openForm() {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var deleteCustom = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2(entry) {
+      var _yield$Swal$fire2, isConfirmed, next;
+      return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return Swal.fire({
+              title: __('Delete this custom type?', 'uploadfic'),
+              text: ".".concat(entry.ext),
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonText: __('Delete', 'uploadfic'),
+              customClass: {
+                container: 'ua-swal'
+              }
+            });
+          case 2:
+            _yield$Swal$fire2 = _context2.sent;
+            isConfirmed = _yield$Swal$fire2.isConfirmed;
+            if (isConfirmed) {
+              _context2.next = 6;
+              break;
+            }
+            return _context2.abrupt("return");
+          case 6:
+            next = _objectSpread(_objectSpread({}, data), {}, {
+              customMimes: customMimes.filter(function (m) {
+                return m.ext !== entry.ext;
+              }),
+              mimes: mimes.filter(function (e) {
+                return e !== entry.ext;
+              })
+            });
+            setData(next);
+            handleSaveSettings(next);
+          case 9:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee2);
+    }));
+    return function deleteCustom(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
   var getIconByCategory = function getIconByCategory(category) {
     switch (category) {
       case 'image':
@@ -360,22 +586,37 @@ function Mimes() {
     className: "uploadfic-settings-content"
   }, /*#__PURE__*/React.createElement("div", {
     className: "uploadfic-settings-content-header"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "uploadfic-settings-content-header-title"
   }, /*#__PURE__*/React.createElement("i", {
     className: "dashicons dashicons-admin-generic"
-  }), /*#__PURE__*/React.createElement("span", null, wp.i18n.__('Mimes Settings', 'mime-upload-anything'))), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("span", null, wp.i18n.__('Mimes Settings', 'mime-upload-anything'))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "button button-primary add-custom-mime",
+    onClick: function onClick() {
+      return openForm();
+    }
+  }, /*#__PURE__*/React.createElement(Plus, {
+    size: 16
+  }), __('Add custom MIME', 'uploadfic'))), /*#__PURE__*/React.createElement("div", {
     className: "settings-content"
   }, /*#__PURE__*/React.createElement("div", {
     className: "settings-content-wrap"
-  }, (_uploadfic = uploadfic) === null || _uploadfic === void 0 || (_uploadfic = _uploadfic.mimes) === null || _uploadfic === void 0 ? void 0 : _uploadfic.map(function (_ref, index) {
-    var desc = _ref.desc,
-      mime = _ref.mime,
-      ext = _ref.ext,
-      category = _ref.category;
+  }, [].concat(_toConsumableArray(builtinMimes), _toConsumableArray(customMimes.map(function (m) {
+    return _objectSpread(_objectSpread({}, m), {}, {
+      custom: true
+    });
+  }))).map(function (_ref3) {
+    var desc = _ref3.desc,
+      mime = _ref3.mime,
+      ext = _ref3.ext,
+      category = _ref3.category,
+      custom = _ref3.custom;
     var IconComponent = getIconByCategory(category);
     var isActive = mimes.includes(ext);
     return /*#__PURE__*/React.createElement("div", {
       className: "settings-field-content-item",
-      key: index
+      key: ext
     }, /*#__PURE__*/React.createElement("div", {
       className: "item-header"
     }, /*#__PURE__*/React.createElement("div", {
@@ -386,7 +627,37 @@ function Mimes() {
       className: "file-icon"
     })), /*#__PURE__*/React.createElement("h3", {
       className: "item-title"
-    }, desc)), /*#__PURE__*/React.createElement(FormToggle, {
+    }, desc)), /*#__PURE__*/React.createElement("div", {
+      className: "item-actions"
+    }, custom && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "button-link",
+      "aria-label": __('Edit', 'uploadfic'),
+      onClick: function onClick() {
+        return openForm({
+          ext: ext,
+          mime: mime,
+          desc: desc,
+          category: category
+        });
+      }
+    }, /*#__PURE__*/React.createElement(Pencil, {
+      size: 16
+    })), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "button-link delete",
+      "aria-label": __('Delete', 'uploadfic'),
+      onClick: function onClick() {
+        return deleteCustom({
+          ext: ext,
+          mime: mime,
+          desc: desc,
+          category: category
+        });
+      }
+    }, /*#__PURE__*/React.createElement(Trash2, {
+      size: 16
+    }))), /*#__PURE__*/React.createElement(FormToggle, {
       checked: mimes.includes(ext),
       onChange: function onChange() {
         var updatedMimes = mimes.includes(ext) ? mimes.filter(function (mime) {
@@ -398,7 +669,7 @@ function Mimes() {
           mimes: updatedMimes
         }));
       }
-    })), /*#__PURE__*/React.createElement("div", {
+    }))), /*#__PURE__*/React.createElement("div", {
       className: "item-content"
     }, /*#__PURE__*/React.createElement("div", {
       className: "item-details"
@@ -418,9 +689,13 @@ function Mimes() {
       className: "item-status"
     }, /*#__PURE__*/React.createElement("span", {
       className: "status-badge ".concat(isActive ? 'status-enabled' : 'status-disabled')
-    }, isActive ? 'Enabled' : 'Disabled'), /*#__PURE__*/React.createElement("span", {
+    }, isActive ? 'Enabled' : 'Disabled'), /*#__PURE__*/React.createElement("div", {
+      className: "item-tags"
+    }, /*#__PURE__*/React.createElement("span", {
       className: "category-tag"
-    }, category)));
+    }, category), custom && /*#__PURE__*/React.createElement("span", {
+      className: "category-tag"
+    }, __('Custom', 'uploadfic')))));
   }))));
 }
 ;// ./src/js/components/Settings/Tools.js
@@ -628,17 +903,26 @@ function Settings() {
     setLoading = _useState4[1];
 
   // save settings
-  var handleSaveSettings = function handleSaveSettings() {
+  // `override` lets callers save a just-updated state before React re-renders.
+  var handleSaveSettings = function handleSaveSettings(override) {
+    var payload = override && Settings_typeof(override) === 'object' && !override.nativeEvent ? override : data;
     wp.ajax.post('uploadfic_save_settings', {
-      data: data,
+      data: payload,
       nonce: uploadfic.nonce
     }).done(function (response) {
       // show notification
       showNotification(wp.i18n.__('Settings saved successfully.', 'uploadfic'));
       // save data on localstorage
-      localStorage.setItem('uploadficSettings', JSON.stringify(data));
+      localStorage.setItem('uploadficSettings', JSON.stringify(payload));
     }).fail(function (error) {
       console.log(error);
+      Swal.fire({
+        icon: 'error',
+        text: typeof error === 'string' ? error : wp.i18n.__('Could not save settings.', 'uploadfic'),
+        customClass: {
+          container: 'ua-swal'
+        }
+      });
     });
   };
 

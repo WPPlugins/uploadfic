@@ -14,7 +14,7 @@ export default function Header() {
                 {<span>{wp.i18n.__('Uploadfic  Settings', 'uploadfic')}</span>}
             </div>
             <div className="header-actions">
-                <button type="button" className="ua-btn save-btn" onClick={handleSaveSettings}>
+                <button type="button" className="ua-btn save-btn" onClick={() => handleSaveSettings()}>
                     {loading && <Spinner />}
                     <span className="dashicons dashicons-saved"></span>
                     {wp.i18n.__('Save', 'uploadfic')}

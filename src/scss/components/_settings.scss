@@ -112,6 +112,13 @@
             font-size: 18px;
             font-weight: 600;
           }
+
+          .add-custom-mime {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+          }
         }
 
         >.settings-content {
@@ -248,6 +255,12 @@
                 align-items: center;
                 justify-content: space-between;
                 padding: 0;
+
+                .item-tags {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                }
 
                 .status-badge {
                   padding: 0.25rem 0.75rem;
@@ -467,5 +480,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+.uploadfic-settings-content .item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .button-link {
+    &.delete {
+      color: $color_red;
+    }
   }
 }

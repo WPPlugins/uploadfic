@@ -15,6 +15,7 @@ class Hooks
     public function __construct()
     {
         add_filter('upload_mimes', array($this, 'allow_mime_types'));
+        add_filter('wp_check_filetype_and_ext', array($this, 'check_custom_filetype'), 10, 3);
         add_filter('upload_size_limit', array( $this, 'filter_upload_size_limit' ));
         add_action('plugins_loaded', array($this, 'runtime_settings'), 1);
         add_action('admin_notices', array($this, 'maybe_show_limit_notice'));
@@ -47,7 +48,41 @@ class Hooks
             }
         }
 
+        foreach (uploadfic_get_enabled_custom_mimes() as $type) {
+            $mimes[$type['ext']] = $type['mime'];
+        }
+
         return $mimes;
+    }
+
+    /**
+     * Trust the extension/MIME of enabled custom types when WordPress's
+     * content check can't confirm them.
+     *
+     * @param  array  $data     Values for extension, mime type and corrected filename.
+     * @param  string $file     Full path to the file.
+     * @param  string $filename The name of the file.
+     * @return array
+     */
+    public function check_custom_filetype($data, $file, $filename)
+    {
+        if (!empty($data['ext']) && !empty($data['type'])) {
+            return $data;
+        }
+
+        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+
+        foreach (uploadfic_get_enabled_custom_mimes() as $type) {
+            if ($type['ext'] === $ext) {
+                return [
+                    'ext'             => $ext,
+                    'type'            => $type['mime'],
+                    'proper_filename' => false,
+                ];
+            }
+        }
+
+        return $data;
     }
 
     /**

@@ -17,17 +17,24 @@ export default function Settings() {
     const [loading, setLoading] = useState(false);
 
     // save settings
-    const handleSaveSettings = () => {
+    // `override` lets callers save a just-updated state before React re-renders.
+    const handleSaveSettings = (override) => {
+        const payload = override && typeof override === 'object' && !override.nativeEvent ? override : data;
         wp.ajax.post('uploadfic_save_settings', {
-            data: data,
+            data: payload,
             nonce: uploadfic.nonce,
         }).done((response) => {
             // show notification
             showNotification(wp.i18n.__('Settings saved successfully.', 'uploadfic'));
             // save data on localstorage
-            localStorage.setItem('uploadficSettings', JSON.stringify(data));
+            localStorage.setItem('uploadficSettings', JSON.stringify(payload));
         }).fail((error) => {
             console.log(error);
+            Swal.fire({
+                icon: 'error',
+                text: typeof error === 'string' ? error : wp.i18n.__('Could not save settings.', 'uploadfic'),
+                customClass: { container: 'ua-swal' },
+            });
         })
     }
 

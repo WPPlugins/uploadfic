@@ -69,6 +69,20 @@ class Ajax
             return;
         }
 
+        if (isset($data['customMimes'])) {
+            list($custom, $error) = uploadfic_validate_custom_mimes($data['customMimes']);
+            if ($error !== '') {
+                wp_send_json_error($error);
+                return;
+            }
+            $data['customMimes'] = $custom;
+        }
+
+        // Keep every enabled extension a string (sanitize casts numeric ones to int).
+        if (isset($data['mimes']) && is_array($data['mimes'])) {
+            $data['mimes'] = array_values(array_map('strval', $data['mimes']));
+        }
+
         update_option('uploadfic_settings', $data);
         wp_send_json_success('Success');
     }

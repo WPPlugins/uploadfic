@@ -18,6 +18,17 @@
     width: auto !important;
   }
 
+  // Add/edit custom MIME modal
+  .ua-mime-modal {
+    .swal2-input,
+    .swal2-select {
+      box-sizing: border-box;
+      width: 100% !important;
+      max-width: 100%;
+      margin: 0.5em 0 0;
+    }
+  }
+
   // Title
   .swal2-title {
     font-size: 1.2rem;
