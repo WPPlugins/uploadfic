@@ -14,9 +14,10 @@ class Hooks
      */
     public function __construct()
     {
-        add_filter('upload_mimes', array($this, 'allow_mime_types'));
+        add_filter('upload_mimes', array($this, 'allow_mime_types'), 10, 2);
         add_filter('wp_check_filetype_and_ext', array($this, 'check_custom_filetype'), 10, 3);
         add_filter('upload_size_limit', array( $this, 'filter_upload_size_limit' ));
+        add_filter('wp_handle_upload_prefilter', array($this, 'enforce_upload_size_limit'));
         add_action('plugins_loaded', array($this, 'runtime_settings'), 1);
         add_action('admin_notices', array($this, 'maybe_show_limit_notice'));
     }
@@ -24,12 +25,16 @@ class Hooks
     /**
      * Allow mime types
      *
+     * Types restricted to certain roles are only added for users in one of
+     * those roles, and removed for everyone else.
+     *
      * @since 1.0.0
      *
-     * @param  array $mimes
+     * @param  array            $mimes
+     * @param  WP_User|int|null $user  The user being checked, or null for the current user.
      * @return array
      */
-    public function allow_mime_types($mimes)
+    public function allow_mime_types($mimes, $user = null)
     {
         $mimes_types = uploadfic_get_mime_types();
         $custom_mimes = uploadfic_get_settings('mimes');
@@ -37,6 +42,12 @@ class Hooks
         if (is_array($custom_mimes) && !empty($custom_mimes)) {
             foreach ($custom_mimes as $ext) {
                 if (!is_string($ext)) { continue;
+                }
+
+                if (!uploadfic_user_can_upload_ext($ext, $user)) {
+                    // Also drops the type if WordPress core allows it on its own.
+                    unset($mimes[$ext]);
+                    continue;
                 }
 
                 foreach ($mimes_types as $type) {
@@ -49,7 +60,11 @@ class Hooks
         }
 
         foreach (uploadfic_get_enabled_custom_mimes() as $type) {
-            $mimes[$type['ext']] = $type['mime'];
+            if (uploadfic_user_can_upload_ext($type['ext'], $user)) {
+                $mimes[$type['ext']] = $type['mime'];
+            } else {
+                unset($mimes[$type['ext']]);
+            }
         }
 
         return $mimes;
@@ -73,7 +88,7 @@ class Hooks
         $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
         foreach (uploadfic_get_enabled_custom_mimes() as $type) {
-            if ($type['ext'] === $ext) {
+            if ($type['ext'] === $ext && uploadfic_user_can_upload_ext($ext)) {
                 return [
                     'ext'             => $ext,
                     'type'            => $type['mime'],
@@ -93,19 +108,42 @@ class Hooks
      */
     public function filter_upload_size_limit( $bytes )
     {
-        $default = '2MB';
-        $stored  = uploadfic_get_settings('uploadMaxFileSizeLimit', $default);
-        $parsed  = uploadfic_parse_size_to_bytes($stored);
+        $parsed = uploadfic_get_upload_limit_bytes();
 
-        if ($parsed === false) {
-            $parsed = uploadfic_parse_size_to_bytes($default);
-        }
+        // Limit switched off or invalid: leave WordPress's limit untouched.
         if ($parsed === false) {
             return $bytes;
         }
 
         // Never report a limit higher than what the server can actually accept.
         return min($parsed, $bytes);
+    }
+
+    /**
+     * Reject uploads above the current user's limit on the server too.
+     * WordPress only applies `upload_size_limit` in the browser uploader, so
+     * uploads through the REST API, other forms or plugins would skip it.
+     *
+     * @param  array $file A single entry from $_FILES.
+     * @return array
+     */
+    public function enforce_upload_size_limit($file)
+    {
+        if (!empty($file['error']) || !isset($file['size'])) {
+            return $file;
+        }
+
+        $limit = uploadfic_get_upload_limit_bytes();
+
+        if (false !== $limit && (int) $file['size'] > $limit) {
+            $file['error'] = sprintf(
+                /* translators: %s: maximum upload size, e.g. 2 MB */
+                __('This file is too large. The maximum upload size for your account is %s.', 'uploadfic'),
+                size_format($limit)
+            );
+        }
+
+        return $file;
     }
 
     public function runtime_settings()
@@ -134,9 +172,7 @@ class Hooks
             return;
         }
 
-        $default        = '2MB';
-        $stored         = uploadfic_get_settings('uploadMaxFileSizeLimit', $default);
-        $requested_bytes = uploadfic_parse_size_to_bytes($stored);
+        $requested_bytes = uploadfic_get_upload_limit_bytes();
 
         if ($requested_bytes === false) {
             return;

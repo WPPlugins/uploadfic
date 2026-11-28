@@ -4,7 +4,7 @@ const {
   FormToggle,
 } = wp.components;
 
-import { FileText, Image, Video, Archive, Code, Plus, Pencil, Trash2 } from 'lucide-react';
+import { FileText, Image, Video, Archive, Code, Plus, Pencil, Trash2, Users } from 'lucide-react';
 
 import SettingsContext from "../../Contexts/SettingsContext";
 import { truncateMiddle } from '../../includes/functions';
@@ -15,6 +15,8 @@ export default function Mimes() {
   const mimes = data.mimes || [];
   const customMimes = data.customMimes || [];
   const builtinMimes = uploadfic?.mimes || [];
+  const mimeRoles = data.mimeRoles || {};
+  const userRoles = uploadfic?.userRoles || {};
   const categories = ['image', 'video', 'audio', 'archive', 'code', 'document', 'data', 'executable', 'other'];
   const __ = wp.i18n.__;
 
@@ -69,7 +71,14 @@ export default function Mimes() {
     const base = entry ? mimes.filter((e) => e !== entry.ext) : mimes;
     const nextMimes = (!entry || mimes.includes(entry.ext)) ? [...base, value.ext] : base;
 
-    const next = { ...data, customMimes: nextCustom, mimes: nextMimes };
+    // On edit, carry the role restriction over to the new extension too.
+    const nextRoles = { ...mimeRoles };
+    if (entry && entry.ext !== value.ext && nextRoles[entry.ext]) {
+      nextRoles[value.ext] = nextRoles[entry.ext];
+      delete nextRoles[entry.ext];
+    }
+
+    const next = { ...data, customMimes: nextCustom, mimes: nextMimes, mimeRoles: nextRoles };
     setData(next);
     // Persist right away so the custom type survives a page reload.
     handleSaveSettings(next);
@@ -86,11 +95,62 @@ export default function Mimes() {
     });
     if (!isConfirmed) return;
 
+    const nextRoles = { ...mimeRoles };
+    delete nextRoles[entry.ext];
+
     const next = {
       ...data,
       customMimes: customMimes.filter((m) => m.ext !== entry.ext),
       mimes: mimes.filter((e) => e !== entry.ext),
+      mimeRoles: nextRoles,
     };
+    setData(next);
+    handleSaveSettings(next);
+  };
+
+  // Names of the roles allowed to upload a type, or null when it isn't restricted.
+  const allowedRoleNames = (ext) => {
+    const roles = mimeRoles[ext];
+    if (!Array.isArray(roles) || roles.length === 0) return null;
+    return roles.map((key) => userRoles[key]?.name || key);
+  };
+
+  // Choose which roles may upload a type. No roles checked = no restriction.
+  const openRoles = async ({ ext, desc }) => {
+    const current = mimeRoles[ext] || [];
+    const checkboxes = Object.entries(userRoles).map(([key, { name, canUpload }]) => `
+      <label class="ua-role-option">
+        <input type="checkbox" value="${escapeHtml(key)}" ${current.includes(key) ? 'checked' : ''}>
+        <span>${escapeHtml(name)}</span>
+        ${canUpload ? '' : `<small>${escapeHtml(__('no Media Library access', 'uploadfic'))}</small>`}
+      </label>`).join('');
+
+    const { value } = await Swal.fire({
+      title: __('Who can upload this type?', 'uploadfic'),
+      customClass: { container: 'ua-swal', popup: 'ua-roles-modal' },
+      showCloseButton: true,
+      showCancelButton: true,
+      confirmButtonText: __('Save', 'uploadfic'),
+      html: `
+        <p class="ua-roles-intro">${escapeHtml(desc)} (.${escapeHtml(ext)})</p>
+        <div class="ua-role-list">${checkboxes}</div>
+        <p class="ua-roles-help">${escapeHtml(__('Only users with a checked role can upload this file type. Leave every role unchecked to allow anyone who can upload files.', 'uploadfic'))}</p>`,
+      focusConfirm: false,
+      preConfirm: () => Array.from(
+        document.querySelectorAll('.ua-roles-modal .ua-role-list input:checked')
+      ).map((input) => input.value),
+    });
+
+    if (!value) return;
+
+    const nextRoles = { ...mimeRoles };
+    if (value.length > 0) {
+      nextRoles[ext] = value;
+    } else {
+      delete nextRoles[ext];
+    }
+
+    const next = { ...data, mimeRoles: nextRoles };
     setData(next);
     handleSaveSettings(next);
   };
@@ -115,7 +175,7 @@ export default function Mimes() {
       <div className="uploadfic-settings-content-header">
         <div className="uploadfic-settings-content-header-title">
           <i className="dashicons dashicons-admin-generic"></i>
-          <span>{wp.i18n.__('Mimes Settings', 'mime-upload-anything')}</span>
+          <span>{wp.i18n.__('Mimes Settings', 'uploadfic')}</span>
         </div>
         <button type="button" className="button button-primary add-custom-mime" onClick={() => openForm()}>
           <Plus size={16} />
@@ -129,6 +189,7 @@ export default function Mimes() {
             [...builtinMimes, ...customMimes.map((m) => ({ ...m, custom: true }))].map(({ desc, mime, ext, category, custom }) => {
               const IconComponent = getIconByCategory(category);
               const isActive = mimes.includes(ext);
+              const roleNames = allowedRoleNames(ext);
               return (
                 <div className="settings-field-content-item" key={ext}>
 
@@ -142,6 +203,7 @@ export default function Mimes() {
                     </div>
 
                     <div className="item-actions">
+                      <button type="button" className={`button-link roles ${roleNames ? 'is-restricted' : ''}`} aria-label={__('Who can upload', 'uploadfic')} title={__('Who can upload', 'uploadfic')} onClick={() => openRoles({ ext, desc })}><Users size={16} /></button>
                       {custom && (
                         <>
                           <button type="button" className="button-link" aria-label={__('Edit', 'uploadfic')} onClick={() => openForm({ ext, mime, desc, category })}><Pencil size={16} /></button>
@@ -170,6 +232,12 @@ export default function Mimes() {
                       <p className="detail-row">
                         <span className="detail-label">Extension:</span>
                         <span className="detail-value">.{ext}</span>
+                      </p>
+                      <p className="detail-row">
+                        <span className="detail-label">{__('Who can upload:', 'uploadfic')}</span>
+                        <span className="detail-value" title={roleNames ? roleNames.join(', ') : ''}>
+                          {roleNames ? truncateMiddle(roleNames.join(', '), 18, 8) : __('Everyone', 'uploadfic')}
+                        </span>
                       </p>
                     </div>
                   </div>

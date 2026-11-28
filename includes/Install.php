@@ -20,6 +20,22 @@ class Install
     public static function activate()
     {
         self::create_default_data();
+        self::queue_welcome_notice();
+    }
+
+    /**
+     * Show the welcome notice once, on the first activation only.
+     *
+     * @since 1.0.3
+     */
+    private static function queue_welcome_notice()
+    {
+        if (get_option('uploadfic_welcome_queued')) {
+            return;
+        }
+
+        update_option('uploadfic_welcome_queued', 1, false);
+        update_option('uploadfic_show_welcome', 1, false);
     }
 
     /**

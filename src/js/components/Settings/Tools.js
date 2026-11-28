@@ -9,20 +9,20 @@ export default function Tools() {
 		<div className="uploadfic-settings-content">
 			<div className="uploadfic-settings-content-header">
 				<i className="dashicons dashicons-admin-tools"></i>
-				<span>{wp.i18n.__('Tools', 'mime-upload-anything')}</span>
+				<span>{wp.i18n.__('Tools', 'uploadfic')}</span>
 			</div>
 			<div className="settings-content">
 				{/* reset data start here */}
 				<div className="settings-field">
-					<h4 className="settings-field-label">{wp.i18n.__('Reset Data', 'mime-upload-anything')}</h4>
+					<h4 className="settings-field-label">{wp.i18n.__('Reset Data', 'uploadfic')}</h4>
 					<div className="settings-field-content">
 
 						<button type="button" className="ua-btn reset-btn" onClick={handleResetSettings}>
 							<i className="dashicons dashicons-update"></i>
-							{wp.i18n.__('Reset', 'mime-upload-anything')}
+							{wp.i18n.__('Reset', 'uploadfic')}
 						</button>
 
-						<p className="description">{wp.i18n.__('Reset all settings to default.', 'mime-upload-anything')}</p>
+						<p className="description">{wp.i18n.__('Reset all settings to default.', 'uploadfic')}</p>
 					</div>
 				</div>
 				{/* reset data stop here */}

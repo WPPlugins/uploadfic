@@ -64,7 +64,8 @@ final class Main
      */
     public function plugin_action_links($links)
     {
-        $links[] = '<a href="' . admin_url('admin.php?page=uploadfic') . '" >' . __('Settings', 'uploadfic') . '</a>';
+        $links[] = '<a href="' . esc_url(admin_url('admin.php?page=uploadfic')) . '" >' . esc_html__('Settings', 'uploadfic') . '</a>';
+        $links[] = '<a href="' . esc_url(admin_url('admin.php?page=uploadfic-getting-started')) . '" >' . esc_html__('Getting Started', 'uploadfic') . '</a>';
 
         return $links;
     }

@@ -278,6 +278,160 @@ function uploadfic_sanitize_array($array)
 }
 
 /**
+ * Resolve a user the way WordPress passes it to `upload_mimes`.
+ *
+ * @param  WP_User|int|null $user User object, user ID, or null for the current user.
+ * @return WP_User|null The user, or null for a visitor / unknown user.
+ */
+function uploadfic_resolve_user($user = null)
+{
+    if (null === $user) {
+        $user = wp_get_current_user();
+    } elseif (is_numeric($user)) {
+        $user = get_userdata((int) $user);
+    }
+
+    return ($user instanceof WP_User && $user->exists()) ? $user : null;
+}
+
+/**
+ * Whether a user may upload files with the given extension, based on the
+ * per-type role restriction. Types with no roles selected are open to anyone
+ * WordPress already lets upload.
+ *
+ * @param  string           $ext  File extension.
+ * @param  WP_User|int|null $user User object, user ID, or null for the current user.
+ * @return bool
+ */
+function uploadfic_user_can_upload_ext($ext, $user = null)
+{
+    $map = uploadfic_get_settings('mimeRoles', []);
+    if (!is_array($map) || empty($map[$ext]) || !is_array($map[$ext])) {
+        return true;
+    }
+
+    $user = uploadfic_resolve_user($user);
+    if (null === $user) {
+        return false;
+    }
+
+    // Network super admins may have no role on the current site.
+    if (is_multisite() && is_super_admin($user->ID)) {
+        return true;
+    }
+
+    return (bool) array_intersect((array) $user->roles, array_map('strval', $map[$ext]));
+}
+
+/**
+ * Validate the per-type role map: { ext: [role, ...] }.
+ * Unknown roles and malformed extensions are dropped; types with no roles left
+ * are removed, which means "no restriction".
+ *
+ * @param  mixed $map Raw map from the settings screen.
+ * @return array
+ */
+function uploadfic_validate_mime_roles($map)
+{
+    if (!is_array($map)) {
+        return [];
+    }
+
+    $valid_roles = array_keys(wp_roles()->roles);
+    $clean       = [];
+
+    foreach ($map as $ext => $roles) {
+        $ext = strtolower((string) $ext);
+        if (!preg_match('/^[a-z0-9]{1,10}$/', $ext) || !is_array($roles)) {
+            continue;
+        }
+        $roles = array_values(array_intersect(array_map('strval', $roles), $valid_roles));
+        if (!empty($roles)) {
+            $clean[$ext] = $roles;
+        }
+    }
+
+    return $clean;
+}
+
+/**
+ * Validate per-role size limits: { role: '50MB' }.
+ *
+ * @param  mixed $limits Raw limits from the settings screen.
+ * @return array{0: array, 1: string} Clean limits and an error message ('' when valid).
+ */
+function uploadfic_validate_role_size_limits($limits)
+{
+    if (!is_array($limits)) {
+        return [[], ''];
+    }
+
+    $roles = wp_roles()->roles;
+    $clean = [];
+
+    foreach ($limits as $role => $size) {
+        $role = (string) $role;
+        $size = trim((string) $size);
+        if (!isset($roles[$role]) || $size === '') {
+            continue;
+        }
+        if (false === uploadfic_parse_size_to_bytes($size)) {
+            return [[], sprintf(
+                /* translators: 1: user role name, 2: entered size */
+                __('Invalid upload size for %1$s: %2$s. Use a number with MB or GB, e.g. 50MB.', 'uploadfic'),
+                translate_user_role($roles[$role]['name']),
+                $size
+            )];
+        }
+        $clean[$role] = $size;
+    }
+
+    return [$clean, ''];
+}
+
+/**
+ * Get the upload size limit configured in Uploadfic, in bytes.
+ *
+ * When per-role limits are on, a user gets the largest limit among their
+ * roles; roles without their own limit use the general limit.
+ *
+ * @param  WP_User|int|null $user User object, user ID, or null for the current user.
+ * @return int|false The limit in bytes, or false when the limit is switched off
+ *                   or the stored value is invalid.
+ */
+function uploadfic_get_upload_limit_bytes($user = null)
+{
+    if (true !== uploadfic_get_settings('uploadMaxFileSizeLimitStatus', false)) {
+        return false;
+    }
+
+    if (true === uploadfic_get_settings('uploadMaxFileSizeByRole', false)) {
+        $user   = uploadfic_resolve_user($user);
+        $limits = (array) uploadfic_get_settings('uploadMaxFileSizeLimitByRole', []);
+        $best   = false;
+
+        foreach ($user ? (array) $user->roles : [] as $role) {
+            $bytes = isset($limits[$role]) ? uploadfic_parse_size_to_bytes($limits[$role]) : false;
+            if (false !== $bytes && (false === $best || $bytes > $best)) {
+                $best = $bytes;
+            }
+        }
+
+        if (false !== $best) {
+            return $best;
+        }
+    }
+
+    // '2MB' matches the value the settings screen shows when none is saved.
+    $stored = uploadfic_get_settings('uploadMaxFileSizeLimit', '');
+    if ($stored === '' || $stored === null) {
+        $stored = '2MB';
+    }
+
+    return uploadfic_parse_size_to_bytes($stored);
+}
+
+/**
  * Parse size to bytes
  *
  * @param string $input

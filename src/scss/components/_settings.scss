@@ -492,5 +492,207 @@
     &.delete {
       color: $color_red;
     }
+
+    &.roles {
+      color: $p_color;
+
+      // Highlight types that are limited to some roles.
+      &.is-restricted {
+        color: $color_primary;
+      }
+    }
+  }
+}
+// Upload Max Size tab: number + unit input, badges and the per-role table.
+.uploadfic-settings-content .settings-content {
+  .ua-size-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ua-size-input {
+    display: inline-flex;
+    align-items: stretch;
+    width: 220px;
+    max-width: 100%;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    background: $color_white;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus-within {
+      border-color: $color_primary;
+      box-shadow: 0 0 0 1px $color_primary;
+    }
+
+    &.is-invalid {
+      border-color: #d63638;
+      box-shadow: 0 0 0 1px #d63638;
+    }
+
+    input[type="number"] {
+      flex: 1;
+      width: auto !important;
+      min-width: 0;
+      height: 38px;
+      margin: 0;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+
+      &:focus {
+        box-shadow: none;
+        outline: none;
+      }
+    }
+
+    select {
+      height: 38px;
+      min-height: 38px;
+      margin: 0;
+      padding: 0 26px 0 10px;
+      border: 0;
+      border-left: 1px solid #e0e0e0;
+      border-radius: 0;
+      box-shadow: none;
+      background-color: #f6f7f7;
+      font-weight: 500;
+      cursor: pointer;
+
+      &:focus {
+        box-shadow: none;
+        outline: none;
+      }
+    }
+  }
+
+  .ua-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e8f0fe;
+    color: $color_primary;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ua-field-message {
+    margin: 8px 0 0;
+    font-size: 13px;
+
+    &.is-error {
+      color: #d63638;
+    }
+
+    &.is-warning {
+      color: #996800;
+    }
+  }
+
+  .ua-role-limits {
+    display: block;
+  }
+
+  .ua-role-table {
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ua-role-table-head,
+  .ua-role-table-row {
+    display: grid;
+    grid-template-columns: minmax(160px, 1.2fr) 240px minmax(160px, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+  }
+
+  .ua-role-table-head {
+    background: #f6f7f7;
+    border-bottom: 1px solid #e6e6e6;
+    color: $p_color;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .ua-role-table-row {
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background: #fafbfc;
+    }
+  }
+
+  .ua-role-name {
+    display: flex;
+    flex-direction: column;
+    font-weight: 500;
+    color: $h1_color;
+
+    small {
+      margin-top: 2px;
+      font-weight: 400;
+      color: $p_color;
+    }
+  }
+
+  .ua-effective {
+    font-weight: 600;
+    color: $h1_color;
+
+    &.is-muted {
+      font-weight: 400;
+      color: $p_color;
+    }
+
+    &.is-warning {
+      color: #996800;
+    }
+
+    &.is-error {
+      font-weight: 400;
+      color: #d63638;
+    }
+  }
+
+  .ua-role-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 12px;
+
+    .description {
+      margin: 0;
+    }
+
+    .button-link {
+      color: $color_primary;
+    }
+  }
+
+  @media (max-width: 782px) {
+    .ua-role-table-head {
+      display: none;
+    }
+
+    .ua-role-table-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
   }
 }

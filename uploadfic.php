@@ -4,7 +4,7 @@
  * Plugin Name:       Uploadfic - Upload Any Mime Types
  * Plugin URI:        https://wordpress.org/plugins/uploadfic/
  * Description:       Uploadfic lets you enable unfiltered uploads in WordPress SVG, Excel, Docs, and more. Supports all MIME types easily and securely.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 5.2
  * Requires PHP:      7.4
  * Author:            Pluginfic
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 }
 
 /** define constants */
-define( 'UPLOADFIC_VERSION', '1.0.2' );
+define( 'UPLOADFIC_VERSION', '1.0.3' );
 define('UPLOADFIC_FILE', __FILE__);
 define('UPLOADFIC_PATH', dirname(UPLOADFIC_FILE));
 define('UPLOADFIC_INCLUDES', UPLOADFIC_PATH . '/includes');

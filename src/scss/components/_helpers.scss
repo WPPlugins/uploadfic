@@ -29,6 +29,47 @@
     }
   }
 
+  // "Who can upload" modal
+  .ua-roles-modal {
+    .ua-roles-intro {
+      margin: 0 0 12px;
+      color: $p_color;
+    }
+
+    .ua-role-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      max-height: 260px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .ua-role-option {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+
+      input {
+        margin: 0;
+      }
+
+      small {
+        flex-basis: 100%;
+        padding-left: 22px;
+        color: $p_color;
+      }
+    }
+
+    .ua-roles-help {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: $p_color;
+    }
+  }
+
   // Title
   .swal2-title {
     font-size: 1.2rem;
