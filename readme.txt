@@ -2,9 +2,9 @@
 Contributors: pluginfic
 Tags: upload, mime, svg, file upload
 Requires at least: 5.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,6 +135,14 @@ No. Uploadfic can only set a limit lower than or equal to what your server accep
 Support is available for Uploadfic via the WordPress.org support forums.
 
 == Changelog ==
+
+= 1.0.4 =
+* New: Upload checker on the Tools tab. Drop in a file to see why WordPress refuses it, which roles can upload it, and fix it in one click.
+* New: "Also accept" other MIME types for any file type, for files that WordPress reads as a different type (for example a ZIP-based APK). Built-in types accept their common variants out of the box.
+* Fix: Built-in Office (macro and template), RAR, Access, Project and TSV types now use WordPress's correct MIME types.
+* Fix: "Who can upload" now also applies to types that are switched off in Uploadfic, and to types WordPress lists together (such as .mov and .qt).
+* Removed: The DTS and Flash (SWF) types, which were mapped to the wrong or an obsolete MIME type.
+* Removed: An attempt to change the server's upload limit, which had no effect. Uploadfic can lower the limit, not raise it.
 
 = 1.0.3 =
 * New: Choose which user roles can upload each file type.

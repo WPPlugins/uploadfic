@@ -4,7 +4,7 @@ const {
   FormToggle,
 } = wp.components;
 
-import { FileText, Image, Video, Archive, Code, Plus, Pencil, Trash2, Users } from 'lucide-react';
+import { FileText, Image, Video, Archive, Code, Plus, Pencil, Trash2, Users, Layers } from 'lucide-react';
 
 import SettingsContext from "../../Contexts/SettingsContext";
 import { truncateMiddle } from '../../includes/functions';
@@ -16,6 +16,7 @@ export default function Mimes() {
   const customMimes = data.customMimes || [];
   const builtinMimes = uploadfic?.mimes || [];
   const mimeRoles = data.mimeRoles || {};
+  const mimeAlternates = data.mimeAlternates || {};
   const userRoles = uploadfic?.userRoles || {};
   const categories = ['image', 'video', 'audio', 'archive', 'code', 'document', 'data', 'executable', 'other'];
   const __ = wp.i18n.__;
@@ -77,8 +78,13 @@ export default function Mimes() {
       nextRoles[value.ext] = nextRoles[entry.ext];
       delete nextRoles[entry.ext];
     }
+    const nextAlternates = { ...mimeAlternates };
+    if (entry && entry.ext !== value.ext && nextAlternates[entry.ext]) {
+      nextAlternates[value.ext] = nextAlternates[entry.ext];
+      delete nextAlternates[entry.ext];
+    }
 
-    const next = { ...data, customMimes: nextCustom, mimes: nextMimes, mimeRoles: nextRoles };
+    const next = { ...data, customMimes: nextCustom, mimes: nextMimes, mimeRoles: nextRoles, mimeAlternates: nextAlternates };
     setData(next);
     // Persist right away so the custom type survives a page reload.
     handleSaveSettings(next);
@@ -97,12 +103,15 @@ export default function Mimes() {
 
     const nextRoles = { ...mimeRoles };
     delete nextRoles[entry.ext];
+    const nextAlternates = { ...mimeAlternates };
+    delete nextAlternates[entry.ext];
 
     const next = {
       ...data,
       customMimes: customMimes.filter((m) => m.ext !== entry.ext),
       mimes: mimes.filter((e) => e !== entry.ext),
       mimeRoles: nextRoles,
+      mimeAlternates: nextAlternates,
     };
     setData(next);
     handleSaveSettings(next);
@@ -155,6 +164,51 @@ export default function Mimes() {
     handleSaveSettings(next);
   };
 
+  // "Also accept": other MIME types that files of this extension may be detected as.
+  const openAlternates = async ({ ext, desc, mime, alt = [] }) => {
+    const current = mimeAlternates[ext] || [];
+    const builtinList = alt.length
+      ? `<p class="ua-roles-help">${escapeHtml(__('Always accepted:', 'uploadfic'))} ${alt.map((m) => `<code>${escapeHtml(m)}</code>`).join(' ')}</p>`
+      : '';
+
+    const { value } = await Swal.fire({
+      title: __('Also accept these MIME types', 'uploadfic'),
+      customClass: { container: 'ua-swal', popup: 'ua-roles-modal' },
+      showCloseButton: true,
+      showCancelButton: true,
+      confirmButtonText: __('Save', 'uploadfic'),
+      html: `
+        <p class="ua-roles-intro">${escapeHtml(desc)} (.${escapeHtml(ext)}) · <code>${escapeHtml(mime)}</code></p>
+        <textarea id="ua-alt-list" class="swal2-textarea" rows="4" placeholder="application/octet-stream">${escapeHtml(current.join('\n'))}</textarea>
+        ${builtinList}
+        <p class="ua-roles-help">${escapeHtml(__('One per line. Use this when WordPress reads a real file as a different type and refuses it. The Upload checker on the Tools tab shows the type it reads.', 'uploadfic'))}</p>`,
+      focusConfirm: false,
+      preConfirm: () => {
+        const list = document.getElementById('ua-alt-list').value
+          .split(/[\s,]+/).map((m) => m.trim().toLowerCase()).filter(Boolean);
+        const bad = list.find((m) => !/^[a-z0-9][a-z0-9.+_-]*\/[a-z0-9][a-z0-9.+_-]*$/.test(m));
+        if (bad) {
+          Swal.showValidationMessage(`${__('Enter a valid MIME type, e.g. image/webp.', 'uploadfic')} (${bad})`);
+          return false;
+        }
+        return [...new Set(list)];
+      },
+    });
+
+    if (!value) return;
+
+    const nextAlternates = { ...mimeAlternates };
+    if (value.length > 0) {
+      nextAlternates[ext] = value;
+    } else {
+      delete nextAlternates[ext];
+    }
+
+    const next = { ...data, mimeAlternates: nextAlternates };
+    setData(next);
+    handleSaveSettings(next);
+  };
+
   const getIconByCategory = (category) => {
     switch (category) {
       case 'image':
@@ -186,10 +240,11 @@ export default function Mimes() {
 
         <div className="settings-content-wrap">
           {
-            [...builtinMimes, ...customMimes.map((m) => ({ ...m, custom: true }))].map(({ desc, mime, ext, category, custom }) => {
+            [...builtinMimes, ...customMimes.map((m) => ({ ...m, custom: true }))].map(({ desc, mime, ext, category, custom, alt = [] }) => {
               const IconComponent = getIconByCategory(category);
               const isActive = mimes.includes(ext);
               const roleNames = allowedRoleNames(ext);
+              const extraCount = alt.length + (mimeAlternates[ext] || []).length;
               return (
                 <div className="settings-field-content-item" key={ext}>
 
@@ -204,6 +259,7 @@ export default function Mimes() {
 
                     <div className="item-actions">
                       <button type="button" className={`button-link roles ${roleNames ? 'is-restricted' : ''}`} aria-label={__('Who can upload', 'uploadfic')} title={__('Who can upload', 'uploadfic')} onClick={() => openRoles({ ext, desc })}><Users size={16} /></button>
+                      <button type="button" className={`button-link roles ${(mimeAlternates[ext] || []).length ? 'is-restricted' : ''}`} aria-label={__('Also accept', 'uploadfic')} title={__('Also accept other MIME types', 'uploadfic')} onClick={() => openAlternates({ ext, desc, mime, alt })}><Layers size={16} /></button>
                       {custom && (
                         <>
                           <button type="button" className="button-link" aria-label={__('Edit', 'uploadfic')} onClick={() => openForm({ ext, mime, desc, category })}><Pencil size={16} /></button>
@@ -227,7 +283,9 @@ export default function Mimes() {
                     <div className="item-details">
                       <p className="detail-row">
                         <span className="detail-label">MIME Type:</span>
-                        <span className="detail-value">{truncateMiddle(mime)}</span>
+                        <span className="detail-value" title={[mime, ...alt, ...(mimeAlternates[ext] || [])].join(', ')}>
+                          {truncateMiddle(mime)}{extraCount > 0 && <span className="ua-extra-count"> +{extraCount}</span>}
+                        </span>
                       </p>
                       <p className="detail-row">
                         <span className="detail-label">Extension:</span>

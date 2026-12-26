@@ -18,7 +18,6 @@ class Hooks
         add_filter('wp_check_filetype_and_ext', array($this, 'check_custom_filetype'), 10, 3);
         add_filter('upload_size_limit', array( $this, 'filter_upload_size_limit' ));
         add_filter('wp_handle_upload_prefilter', array($this, 'enforce_upload_size_limit'));
-        add_action('plugins_loaded', array($this, 'runtime_settings'), 1);
         add_action('admin_notices', array($this, 'maybe_show_limit_notice'));
     }
 
@@ -46,7 +45,7 @@ class Hooks
 
                 if (!uploadfic_user_can_upload_ext($ext, $user)) {
                     // Also drops the type if WordPress core allows it on its own.
-                    unset($mimes[$ext]);
+                    $mimes = uploadfic_remove_ext_from_mimes($mimes, $ext);
                     continue;
                 }
 
@@ -63,7 +62,16 @@ class Hooks
             if (uploadfic_user_can_upload_ext($type['ext'], $user)) {
                 $mimes[$type['ext']] = $type['mime'];
             } else {
-                unset($mimes[$type['ext']]);
+                $mimes = uploadfic_remove_ext_from_mimes($mimes, $type['ext']);
+            }
+        }
+
+        // "Who can upload" also applies while the type is switched off in
+        // Uploadfic, since WordPress core may still allow it.
+        $restricted = uploadfic_get_settings('mimeRoles', []);
+        foreach (is_array($restricted) ? array_keys($restricted) : [] as $ext) {
+            if (!uploadfic_user_can_upload_ext((string) $ext, $user)) {
+                $mimes = uploadfic_remove_ext_from_mimes($mimes, (string) $ext);
             }
         }
 
@@ -71,8 +79,11 @@ class Hooks
     }
 
     /**
-     * Trust the extension/MIME of enabled custom types when WordPress's
-     * content check can't confirm them.
+     * Accept files that WordPress's content check rejected, when the type is
+     * allowed for this user and either:
+     * - the content matches one of the extension's "Also accept" MIME types
+     *   (built-in defaults plus the ones added in the settings), or
+     * - it is an enabled custom type (trusted by extension, as before 1.0.4).
      *
      * @param  array  $data     Values for extension, mime type and corrected filename.
      * @param  string $file     Full path to the file.
@@ -85,15 +96,31 @@ class Hooks
             return $data;
         }
 
-        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        // The type this user may upload for this extension, if any.
+        $allowed = wp_check_filetype($filename, get_allowed_mime_types());
+        if (empty($allowed['ext']) || empty($allowed['type'])) {
+            return $data;
+        }
+
+        $ext = strtolower((string) $allowed['ext']);
+        if (!uploadfic_user_can_upload_ext($ext)) {
+            return $data;
+        }
+
+        $accepted = [
+            'ext'             => $allowed['ext'],
+            'type'            => $allowed['type'],
+            'proper_filename' => false,
+        ];
+
+        $real = uploadfic_detect_mime($file);
+        if (false !== $real && in_array($real, uploadfic_get_alternate_mimes($ext), true)) {
+            return $accepted;
+        }
 
         foreach (uploadfic_get_enabled_custom_mimes() as $type) {
-            if ($type['ext'] === $ext && uploadfic_user_can_upload_ext($ext)) {
-                return [
-                    'ext'             => $ext,
-                    'type'            => $type['mime'],
-                    'proper_filename' => false,
-                ];
+            if ($type['ext'] === $ext) {
+                return $accepted;
             }
         }
 
@@ -144,18 +171,6 @@ class Hooks
         }
 
         return $file;
-    }
-
-    public function runtime_settings()
-    {
-        $filesize_limit  = uploadfic_get_settings('uploadMaxFileSizeLimit', '2MB');
-        if (!empty($filesize_limit)) {
-         	// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-            @ini_set('upload_max_filesize', $filesize_limit);
-
-			// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-            @ini_set('post_max_size', $filesize_limit);
-        }
     }
 
         /**

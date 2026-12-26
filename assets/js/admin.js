@@ -314,6 +314,44 @@ const Users = createLucideIcon("users", users_iconNode);
 
 //# sourceMappingURL=users.js.map
 
+;// ./node_modules/lucide-react/dist/esm/icons/layers.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const layers_iconNode = [
+  [
+    "path",
+    {
+      d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
+      key: "zw3jo"
+    }
+  ],
+  [
+    "path",
+    {
+      d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
+      key: "1wduqc"
+    }
+  ],
+  [
+    "path",
+    {
+      d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+      key: "kqbvx6"
+    }
+  ]
+];
+const Layers = createLucideIcon("layers", layers_iconNode);
+
+
+//# sourceMappingURL=layers.js.map
+
 ;// ./node_modules/lucide-react/dist/esm/icons/pencil.js
 /**
  * @license lucide-react v0.514.0 - ISC
@@ -493,6 +531,7 @@ function Mimes() {
   var customMimes = data.customMimes || [];
   var builtinMimes = ((_uploadfic = uploadfic) === null || _uploadfic === void 0 ? void 0 : _uploadfic.mimes) || [];
   var mimeRoles = data.mimeRoles || {};
+  var mimeAlternates = data.mimeAlternates || {};
   var userRoles = ((_uploadfic2 = uploadfic) === null || _uploadfic2 === void 0 ? void 0 : _uploadfic2.userRoles) || {};
   var categories = ['image', 'video', 'audio', 'archive', 'code', 'document', 'data', 'executable', 'other'];
   var __ = wp.i18n.__;
@@ -518,6 +557,7 @@ function Mimes() {
         base,
         nextMimes,
         nextRoles,
+        nextAlternates,
         next,
         _args = arguments;
       return _regeneratorRuntime().wrap(function _callee$(_context) {
@@ -589,15 +629,21 @@ function Mimes() {
               nextRoles[value.ext] = nextRoles[entry.ext];
               delete nextRoles[entry.ext];
             }
+            nextAlternates = _objectSpread({}, mimeAlternates);
+            if (entry && entry.ext !== value.ext && nextAlternates[entry.ext]) {
+              nextAlternates[value.ext] = nextAlternates[entry.ext];
+              delete nextAlternates[entry.ext];
+            }
             next = _objectSpread(_objectSpread({}, data), {}, {
               customMimes: nextCustom,
               mimes: nextMimes,
-              mimeRoles: nextRoles
+              mimeRoles: nextRoles,
+              mimeAlternates: nextAlternates
             });
             setData(next);
             // Persist right away so the custom type survives a page reload.
             handleSaveSettings(next);
-          case 15:
+          case 17:
           case "end":
             return _context.stop();
         }
@@ -609,7 +655,7 @@ function Mimes() {
   }();
   var deleteCustom = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2(entry) {
-      var _yield$Swal$fire2, isConfirmed, nextRoles, next;
+      var _yield$Swal$fire2, isConfirmed, nextRoles, nextAlternates, next;
       return _regeneratorRuntime().wrap(function _callee2$(_context2) {
         while (1) switch (_context2.prev = _context2.next) {
           case 0:
@@ -635,6 +681,8 @@ function Mimes() {
           case 6:
             nextRoles = _objectSpread({}, mimeRoles);
             delete nextRoles[entry.ext];
+            nextAlternates = _objectSpread({}, mimeAlternates);
+            delete nextAlternates[entry.ext];
             next = _objectSpread(_objectSpread({}, data), {}, {
               customMimes: customMimes.filter(function (m) {
                 return m.ext !== entry.ext;
@@ -642,11 +690,12 @@ function Mimes() {
               mimes: mimes.filter(function (e) {
                 return e !== entry.ext;
               }),
-              mimeRoles: nextRoles
+              mimeRoles: nextRoles,
+              mimeAlternates: nextAlternates
             });
             setData(next);
             handleSaveSettings(next);
-          case 11:
+          case 13:
           case "end":
             return _context2.stop();
         }
@@ -732,6 +781,75 @@ function Mimes() {
       return _ref4.apply(this, arguments);
     };
   }();
+
+  // "Also accept": other MIME types that files of this extension may be detected as.
+  var openAlternates = /*#__PURE__*/function () {
+    var _ref8 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee4(_ref7) {
+      var ext, desc, mime, _ref7$alt, alt, current, builtinList, _yield$Swal$fire4, value, nextAlternates, next;
+      return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+        while (1) switch (_context4.prev = _context4.next) {
+          case 0:
+            ext = _ref7.ext, desc = _ref7.desc, mime = _ref7.mime, _ref7$alt = _ref7.alt, alt = _ref7$alt === void 0 ? [] : _ref7$alt;
+            current = mimeAlternates[ext] || [];
+            builtinList = alt.length ? "<p class=\"ua-roles-help\">".concat(escapeHtml(__('Always accepted:', 'uploadfic')), " ").concat(alt.map(function (m) {
+              return "<code>".concat(escapeHtml(m), "</code>");
+            }).join(' '), "</p>") : '';
+            _context4.next = 5;
+            return Swal.fire({
+              title: __('Also accept these MIME types', 'uploadfic'),
+              customClass: {
+                container: 'ua-swal',
+                popup: 'ua-roles-modal'
+              },
+              showCloseButton: true,
+              showCancelButton: true,
+              confirmButtonText: __('Save', 'uploadfic'),
+              html: "\n        <p class=\"ua-roles-intro\">".concat(escapeHtml(desc), " (.").concat(escapeHtml(ext), ") \xB7 <code>").concat(escapeHtml(mime), "</code></p>\n        <textarea id=\"ua-alt-list\" class=\"swal2-textarea\" rows=\"4\" placeholder=\"application/octet-stream\">").concat(escapeHtml(current.join('\n')), "</textarea>\n        ").concat(builtinList, "\n        <p class=\"ua-roles-help\">").concat(escapeHtml(__('One per line. Use this when WordPress reads a real file as a different type and refuses it. The Upload checker on the Tools tab shows the type it reads.', 'uploadfic')), "</p>"),
+              focusConfirm: false,
+              preConfirm: function preConfirm() {
+                var list = document.getElementById('ua-alt-list').value.split(/[\s,]+/).map(function (m) {
+                  return m.trim().toLowerCase();
+                }).filter(Boolean);
+                var bad = list.find(function (m) {
+                  return !/^[a-z0-9][a-z0-9.+_-]*\/[a-z0-9][a-z0-9.+_-]*$/.test(m);
+                });
+                if (bad) {
+                  Swal.showValidationMessage("".concat(__('Enter a valid MIME type, e.g. image/webp.', 'uploadfic'), " (").concat(bad, ")"));
+                  return false;
+                }
+                return _toConsumableArray(new Set(list));
+              }
+            });
+          case 5:
+            _yield$Swal$fire4 = _context4.sent;
+            value = _yield$Swal$fire4.value;
+            if (value) {
+              _context4.next = 9;
+              break;
+            }
+            return _context4.abrupt("return");
+          case 9:
+            nextAlternates = _objectSpread({}, mimeAlternates);
+            if (value.length > 0) {
+              nextAlternates[ext] = value;
+            } else {
+              delete nextAlternates[ext];
+            }
+            next = _objectSpread(_objectSpread({}, data), {}, {
+              mimeAlternates: nextAlternates
+            });
+            setData(next);
+            handleSaveSettings(next);
+          case 14:
+          case "end":
+            return _context4.stop();
+        }
+      }, _callee4);
+    }));
+    return function openAlternates(_x3) {
+      return _ref8.apply(this, arguments);
+    };
+  }();
   var getIconByCategory = function getIconByCategory(category) {
     switch (category) {
       case 'image':
@@ -770,15 +888,18 @@ function Mimes() {
     return _objectSpread(_objectSpread({}, m), {}, {
       custom: true
     });
-  }))).map(function (_ref7) {
-    var desc = _ref7.desc,
-      mime = _ref7.mime,
-      ext = _ref7.ext,
-      category = _ref7.category,
-      custom = _ref7.custom;
+  }))).map(function (_ref9) {
+    var desc = _ref9.desc,
+      mime = _ref9.mime,
+      ext = _ref9.ext,
+      category = _ref9.category,
+      custom = _ref9.custom,
+      _ref9$alt = _ref9.alt,
+      alt = _ref9$alt === void 0 ? [] : _ref9$alt;
     var IconComponent = getIconByCategory(category);
     var isActive = mimes.includes(ext);
     var roleNames = allowedRoleNames(ext);
+    var extraCount = alt.length + (mimeAlternates[ext] || []).length;
     return /*#__PURE__*/React.createElement("div", {
       className: "settings-field-content-item",
       key: ext
@@ -806,6 +927,21 @@ function Mimes() {
         });
       }
     }, /*#__PURE__*/React.createElement(Users, {
+      size: 16
+    })), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "button-link roles ".concat((mimeAlternates[ext] || []).length ? 'is-restricted' : ''),
+      "aria-label": __('Also accept', 'uploadfic'),
+      title: __('Also accept other MIME types', 'uploadfic'),
+      onClick: function onClick() {
+        return openAlternates({
+          ext: ext,
+          desc: desc,
+          mime: mime,
+          alt: alt
+        });
+      }
+    }, /*#__PURE__*/React.createElement(Layers, {
       size: 16
     })), custom && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
       type: "button",
@@ -856,8 +992,11 @@ function Mimes() {
     }, /*#__PURE__*/React.createElement("span", {
       className: "detail-label"
     }, "MIME Type:"), /*#__PURE__*/React.createElement("span", {
-      className: "detail-value"
-    }, truncateMiddle(mime))), /*#__PURE__*/React.createElement("p", {
+      className: "detail-value",
+      title: [mime].concat(_toConsumableArray(alt), _toConsumableArray(mimeAlternates[ext] || [])).join(', ')
+    }, truncateMiddle(mime), extraCount > 0 && /*#__PURE__*/React.createElement("span", {
+      className: "ua-extra-count"
+    }, " +", extraCount))), /*#__PURE__*/React.createElement("p", {
       className: "detail-row"
     }, /*#__PURE__*/React.createElement("span", {
       className: "detail-label"
@@ -883,8 +1022,385 @@ function Mimes() {
     }, __('Custom', 'uploadfic')))));
   }))));
 }
+;// ./node_modules/lucide-react/dist/esm/icons/upload.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const upload_iconNode = [
+  ["path", { d: "M12 3v12", key: "1x0j5s" }],
+  ["path", { d: "m17 8-5-5-5 5", key: "7q97r8" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
+];
+const Upload = createLucideIcon("upload", upload_iconNode);
+
+
+//# sourceMappingURL=upload.js.map
+
+;// ./node_modules/lucide-react/dist/esm/icons/circle-check.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const circle_check_iconNode = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+];
+const CircleCheck = createLucideIcon("circle-check", circle_check_iconNode);
+
+
+//# sourceMappingURL=circle-check.js.map
+
+;// ./node_modules/lucide-react/dist/esm/icons/circle-x.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const circle_x_iconNode = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
+  ["path", { d: "m9 9 6 6", key: "z0biqf" }]
+];
+const CircleX = createLucideIcon("circle-x", circle_x_iconNode);
+
+
+//# sourceMappingURL=circle-x.js.map
+
+;// ./node_modules/lucide-react/dist/esm/icons/rotate-ccw.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const rotate_ccw_iconNode = [
+  ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+  ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
+];
+const RotateCcw = createLucideIcon("rotate-ccw", rotate_ccw_iconNode);
+
+
+//# sourceMappingURL=rotate-ccw.js.map
+
+;// ./node_modules/lucide-react/dist/esm/icons/triangle-alert.js
+/**
+ * @license lucide-react v0.514.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const triangle_alert_iconNode = [
+  [
+    "path",
+    {
+      d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+      key: "wmoenq"
+    }
+  ],
+  ["path", { d: "M12 9v4", key: "juzpu7" }],
+  ["path", { d: "M12 17h.01", key: "p32p05" }]
+];
+const TriangleAlert = createLucideIcon("triangle-alert", triangle_alert_iconNode);
+
+
+//# sourceMappingURL=triangle-alert.js.map
+
+;// ./src/js/components/Settings/UploadChecker.js
+function UploadChecker_typeof(o) { "@babel/helpers - typeof"; return UploadChecker_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, UploadChecker_typeof(o); }
+function UploadChecker_toConsumableArray(r) { return UploadChecker_arrayWithoutHoles(r) || UploadChecker_iterableToArray(r) || UploadChecker_unsupportedIterableToArray(r) || UploadChecker_nonIterableSpread(); }
+function UploadChecker_nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function UploadChecker_iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function UploadChecker_arrayWithoutHoles(r) { if (Array.isArray(r)) return UploadChecker_arrayLikeToArray(r); }
+function UploadChecker_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function UploadChecker_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? UploadChecker_ownKeys(Object(t), !0).forEach(function (r) { UploadChecker_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : UploadChecker_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function UploadChecker_defineProperty(e, r, t) { return (r = UploadChecker_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function UploadChecker_toPropertyKey(t) { var i = UploadChecker_toPrimitive(t, "string"); return "symbol" == UploadChecker_typeof(i) ? i : i + ""; }
+function UploadChecker_toPrimitive(t, r) { if ("object" != UploadChecker_typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != UploadChecker_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function UploadChecker_slicedToArray(r, e) { return UploadChecker_arrayWithHoles(r) || UploadChecker_iterableToArrayLimit(r, e) || UploadChecker_unsupportedIterableToArray(r, e) || UploadChecker_nonIterableRest(); }
+function UploadChecker_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function UploadChecker_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return UploadChecker_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? UploadChecker_arrayLikeToArray(r, a) : void 0; } }
+function UploadChecker_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function UploadChecker_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function UploadChecker_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+var _wp$element = wp.element,
+  UploadChecker_useContext = _wp$element.useContext,
+  useRef = _wp$element.useRef,
+  useState = _wp$element.useState;
+var _wp$i18n = wp.i18n,
+  __ = _wp$i18n.__,
+  sprintf = _wp$i18n.sprintf;
+
+
+
+
+// Category for a new custom type, from the detected MIME type.
+var guessCategory = function guessCategory(mime) {
+  var top = String(mime).split('/')[0];
+  if (['image', 'video', 'audio'].includes(top)) return top;
+  if (/zip|rar|7z|tar|gzip|compressed|archive/.test(mime)) return 'archive';
+  if (/json|xml|javascript|x-python|x-c/.test(mime)) return 'code';
+  if (/pdf|word|excel|powerpoint|document|sheet|presentation|text\//.test(mime)) return 'document';
+  return 'other';
+};
+
+/**
+ * Upload checker: drop in a file to see whether it would be accepted, why not,
+ * and fix it in one click. The file is checked on the server and never saved.
+ */
+function UploadChecker() {
+  var _useContext = UploadChecker_useContext(Contexts_SettingsContext),
+    data = _useContext.data,
+    setData = _useContext.setData,
+    handleSaveSettings = _useContext.handleSaveSettings;
+  var _useState = useState(null),
+    _useState2 = UploadChecker_slicedToArray(_useState, 2),
+    result = _useState2[0],
+    setResult = _useState2[1];
+  var _useState3 = useState(''),
+    _useState4 = UploadChecker_slicedToArray(_useState3, 2),
+    error = _useState4[0],
+    setError = _useState4[1];
+  var _useState5 = useState(false),
+    _useState6 = UploadChecker_slicedToArray(_useState5, 2),
+    busy = _useState6[0],
+    setBusy = _useState6[1];
+  var _useState7 = useState(false),
+    _useState8 = UploadChecker_slicedToArray(_useState7, 2),
+    dragging = _useState8[0],
+    setDragging = _useState8[1];
+  var _useState9 = useState(''),
+    _useState10 = UploadChecker_slicedToArray(_useState9, 2),
+    fixed = _useState10[0],
+    setFixed = _useState10[1];
+  var input = useRef(null);
+  var check = function check(file) {
+    if (!file) return;
+    setBusy(true);
+    setError('');
+    setFixed('');
+    setResult(null);
+    var body = new FormData();
+    body.append('action', 'uploadfic_check_file');
+    body.append('nonce', uploadfic.nonce);
+    body.append('file', file);
+    fetch(uploadfic.ajaxUrl, {
+      method: 'POST',
+      body: body,
+      credentials: 'same-origin'
+    }).then(function (response) {
+      return response.json();
+    }).then(function (json) {
+      if (json && json.success) {
+        setResult(UploadChecker_objectSpread(UploadChecker_objectSpread({}, json.data), {}, {
+          file: file
+        }));
+      } else {
+        setError(json && json.data || __('The file could not be checked.', 'uploadfic'));
+      }
+    })["catch"](function () {
+      return setError(__('The file could not be checked. It may be larger than your server accepts.', 'uploadfic'));
+    })["finally"](function () {
+      return setBusy(false);
+    });
+  };
+  var save = function save(next, message) {
+    setData(next);
+    handleSaveSettings(next, message).done(function () {
+      return setFixed(message);
+    });
+  };
+  var applyFix = function applyFix() {
+    var ext = result.ext,
+      detected = result.detected,
+      action = result.action;
+    var mimes = data.mimes || [];
+    if ('accept_alt' === action) {
+      var alternates = UploadChecker_objectSpread({}, data.mimeAlternates || {});
+      alternates[ext] = UploadChecker_toConsumableArray(new Set([].concat(UploadChecker_toConsumableArray(alternates[ext] || []), [detected])));
+      save(UploadChecker_objectSpread(UploadChecker_objectSpread({}, data), {}, {
+        mimeAlternates: alternates
+      }), /* translators: 1: MIME type, 2: file extension */
+      sprintf(__('.%2$s files detected as %1$s are now accepted.', 'uploadfic'), detected, ext));
+    } else if ('enable' === action) {
+      save(UploadChecker_objectSpread(UploadChecker_objectSpread({}, data), {}, {
+        mimes: [].concat(UploadChecker_toConsumableArray(mimes), [ext])
+      }), /* translators: %s: file extension */
+      sprintf(__('.%s is now enabled.', 'uploadfic'), ext));
+    } else if ('add_custom' === action) {
+      var custom = [].concat(UploadChecker_toConsumableArray(data.customMimes || []), [{
+        ext: ext,
+        mime: detected,
+        desc: "".concat(ext.toUpperCase(), " ").concat(__('File', 'uploadfic')),
+        category: guessCategory(detected)
+      }]);
+      save(UploadChecker_objectSpread(UploadChecker_objectSpread({}, data), {}, {
+        customMimes: custom,
+        mimes: [].concat(UploadChecker_toConsumableArray(mimes), [ext])
+      }), /* translators: %s: file extension */
+      sprintf(__('.%s was added as a custom type and enabled.', 'uploadfic'), ext));
+    }
+  };
+  var fixLabel = result && {
+    /* translators: 1: MIME type, 2: file extension */
+    accept_alt: sprintf(__('Also accept %1$s for .%2$s', 'uploadfic'), result.detected, result.ext),
+    /* translators: %s: file extension */
+    enable: sprintf(__('Enable .%s', 'uploadfic'), result.ext),
+    /* translators: %s: file extension */
+    add_custom: sprintf(__('Add .%s as a custom type', 'uploadfic'), result.ext)
+  }[result.action];
+
+  // Plain-language verdict.
+  var verdict = function verdict() {
+    var accepted = result.accepted,
+      action = result.action,
+      source = result.source,
+      ext = result.ext,
+      detected = result.detected,
+      expected = result.expected;
+    if ('blocked' === action) {
+      return ['error', /* translators: %s: file extension */
+      sprintf(__('.%s files are blocked for security reasons and can\'t be allowed.', 'uploadfic'), ext)];
+    }
+    if ('unknown' === source) {
+      return ['error', /* translators: %s: file extension */
+      sprintf(__('WordPress doesn\'t know .%s files. Add it as a custom type to allow it.', 'uploadfic'), ext)];
+    }
+    if ('enable' === action) {
+      return ['error', /* translators: %s: file extension */
+      sprintf(__('.%s is in Uploadfic\'s list but switched off.', 'uploadfic'), ext)];
+    }
+    if (!accepted) {
+      return ['error', detected
+      /* translators: 1: detected MIME type, 2: expected MIME type */ ? sprintf(__('WordPress reads this file as %1$s, but expects %2$s, so it says "Sorry, you are not allowed to upload this file type."', 'uploadfic'), detected, expected) : __('WordPress rejected this file, and your server can\'t tell its real type.', 'uploadfic')];
+    }
+    return ['ok', __('This file can be uploaded. Check below which roles can upload it.', 'uploadfic')];
+  };
+  var reset = function reset() {
+    setResult(null);
+    setError('');
+    setFixed('');
+    if (input.current) input.current.value = '';
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ua-checker"
+  }, !result && /*#__PURE__*/React.createElement("label", {
+    className: "ua-checker-drop ".concat(dragging ? 'is-dragging' : '', " ").concat(busy ? 'is-busy' : ''),
+    onDragOver: function onDragOver(event) {
+      event.preventDefault();
+      setDragging(true);
+    },
+    onDragLeave: function onDragLeave() {
+      return setDragging(false);
+    },
+    onDrop: function onDrop(event) {
+      event.preventDefault();
+      setDragging(false);
+      check(event.dataTransfer.files[0]);
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    ref: input,
+    type: "file",
+    className: "screen-reader-text",
+    onChange: function onChange(event) {
+      return check(event.target.files[0]);
+    },
+    disabled: busy
+  }), /*#__PURE__*/React.createElement(Upload, {
+    size: 28
+  }), /*#__PURE__*/React.createElement("strong", null, busy ? __('Checking…', 'uploadfic') : __('Drop a file here, or click to choose one', 'uploadfic')), /*#__PURE__*/React.createElement("span", null, __('See why a file is refused and fix it in one click. The file is only checked, never saved.', 'uploadfic'))), error && /*#__PURE__*/React.createElement("p", {
+    className: "ua-field-message is-error"
+  }, error), result && function () {
+    var _verdict = verdict(),
+      _verdict2 = UploadChecker_slicedToArray(_verdict, 2),
+      state = _verdict2[0],
+      text = _verdict2[1];
+    var Icon = 'ok' === state ? CircleCheck : CircleX;
+    return /*#__PURE__*/React.createElement("div", {
+      className: "ua-checker-result is-".concat(state)
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "ua-checker-verdict"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      size: 22
+    }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, result.filename), /*#__PURE__*/React.createElement("span", null, text)), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "button-link",
+      onClick: reset
+    }, /*#__PURE__*/React.createElement(RotateCcw, {
+      size: 14
+    }), " ", __('Check another file', 'uploadfic'))), /*#__PURE__*/React.createElement("dl", {
+      className: "ua-checker-facts"
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, __('Detected type', 'uploadfic')), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("code", null, result.detected || __('unknown', 'uploadfic')))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, __('Expected type', 'uploadfic')), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("code", null, result.expected || '—'))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, __('Also accepted', 'uploadfic')), /*#__PURE__*/React.createElement("dd", null, result.alternates.length ? result.alternates.map(function (mime) {
+      return /*#__PURE__*/React.createElement("code", {
+        key: mime
+      }, mime);
+    }) : '—')), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, __('Size', 'uploadfic')), /*#__PURE__*/React.createElement("dd", null, formatBytes(result.size), " ", /*#__PURE__*/React.createElement("small", null, sprintf(__('server max %s', 'uploadfic'), formatBytes(result.serverMax)))))), fixLabel && !fixed && /*#__PURE__*/React.createElement("div", {
+      className: "ua-checker-fix"
+    }, 'accept_alt' === result.action && /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement(TriangleAlert, {
+      size: 14
+    }), __('Only do this if you trust the file. It tells WordPress that this content is fine for this extension.', 'uploadfic')), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "ua-btn",
+      onClick: applyFix
+    }, fixLabel)), fixed && /*#__PURE__*/React.createElement("div", {
+      className: "ua-checker-fixed"
+    }, /*#__PURE__*/React.createElement(CircleCheck, {
+      size: 16
+    }), " ", fixed, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "button-link",
+      onClick: function onClick() {
+        return check(result.file);
+      }
+    }, __('Check again', 'uploadfic'))), /*#__PURE__*/React.createElement("table", {
+      className: "ua-checker-roles"
+    }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, __('Role', 'uploadfic')), /*#__PURE__*/React.createElement("th", null, __('Can upload this file?', 'uploadfic')))), /*#__PURE__*/React.createElement("tbody", null, result.roles.filter(function (role) {
+      return role.canUpload;
+    }).map(function (role) {
+      var reason = __('Yes', 'uploadfic');
+      var ok = true;
+      if (!role.typeOk) {
+        ok = false;
+        reason = __('No: this type isn\'t allowed for this role', 'uploadfic');
+      } else if (!result.accepted) {
+        ok = false;
+        reason = __('No: the file\'s content doesn\'t match its type', 'uploadfic');
+      } else if (!role.sizeOk) {
+        ok = false;
+        /* translators: %s: size limit */
+        reason = sprintf(__('No: larger than this role\'s limit (%s)', 'uploadfic'), formatBytes(role.limit));
+      }
+      return /*#__PURE__*/React.createElement("tr", {
+        key: role.key
+      }, /*#__PURE__*/React.createElement("td", null, role.name), /*#__PURE__*/React.createElement("td", {
+        className: ok ? 'is-ok' : 'is-no'
+      }, reason));
+    }))));
+  }());
+}
 ;// ./src/js/components/Settings/Tools.js
 var Tools_useContext = wp.element.useContext;
+
 
 function Tools() {
   var _useContext = Tools_useContext(Contexts_SettingsContext),
@@ -898,6 +1414,12 @@ function Tools() {
   }), /*#__PURE__*/React.createElement("span", null, wp.i18n.__('Tools', 'uploadfic'))), /*#__PURE__*/React.createElement("div", {
     className: "settings-content"
   }, /*#__PURE__*/React.createElement("div", {
+    className: "settings-field"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "settings-field-label"
+  }, wp.i18n.__('Upload checker', 'uploadfic')), /*#__PURE__*/React.createElement("div", {
+    className: "settings-field-content"
+  }, /*#__PURE__*/React.createElement(UploadChecker, null))), /*#__PURE__*/React.createElement("div", {
     className: "settings-field"
   }, /*#__PURE__*/React.createElement("h4", {
     className: "settings-field-label"
@@ -920,9 +1442,9 @@ function SizeInput_unsupportedIterableToArray(r, a) { if (r) { if ("string" == t
 function SizeInput_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function SizeInput_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function SizeInput_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-var _wp$element = wp.element,
-  useState = _wp$element.useState,
-  useEffect = _wp$element.useEffect;
+var SizeInput_wp$element = wp.element,
+  SizeInput_useState = SizeInput_wp$element.useState,
+  useEffect = SizeInput_wp$element.useEffect;
 
 var UNITS = ['MB', 'GB'];
 
@@ -951,12 +1473,12 @@ function SizeInput(_ref) {
     _ref$invalid = _ref.invalid,
     invalid = _ref$invalid === void 0 ? false : _ref$invalid;
   var parsed = toDisplay(value);
-  var _useState = useState((parsed === null || parsed === void 0 ? void 0 : parsed.unit) || 'MB'),
+  var _useState = SizeInput_useState((parsed === null || parsed === void 0 ? void 0 : parsed.unit) || 'MB'),
     _useState2 = SizeInput_slicedToArray(_useState, 2),
     unit = _useState2[0],
     setUnit = _useState2[1];
   // Keep what the user typed, even if it isn't a valid size yet.
-  var _useState3 = useState(parsed ? parsed.number : String(value !== null && value !== void 0 ? value : '')),
+  var _useState3 = SizeInput_useState(parsed ? parsed.number : String(value !== null && value !== void 0 ? value : '')),
     _useState4 = SizeInput_slicedToArray(_useState3, 2),
     number = _useState4[0],
     setNumber = _useState4[1];
@@ -1558,9 +2080,9 @@ function data_arrayWithoutHoles(r) { if (Array.isArray(r)) return data_arrayLike
 function data_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function data_typeof(o) { "@babel/helpers - typeof"; return data_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, data_typeof(o); }
 
-var _wp$i18n = wp.i18n,
-  __ = _wp$i18n.__,
-  sprintf = _wp$i18n.sprintf;
+var data_wp$i18n = wp.i18n,
+  data_ = data_wp$i18n.__,
+  data_sprintf = data_wp$i18n.sprintf;
 var PLUGIN_URL = 'https://wordpress.org/plugins/uploadfic/';
 var SUPPORT_URL = 'https://wordpress.org/support/plugin/uploadfic/';
 var REVIEW_URL = 'https://wordpress.org/support/plugin/uploadfic/reviews/#new-post';
@@ -1577,7 +2099,7 @@ var listExts = function listExts(exts) {
   return exts.slice(0, 5).map(function (ext) {
     return ext.toUpperCase();
   }).join(', ')
-  /* translators: %d: number of other file types */ + (exts.length > 5 ? " ".concat(sprintf(__('+%d more', 'uploadfic'), exts.length - 5)) : '');
+  /* translators: %d: number of other file types */ + (exts.length > 5 ? " ".concat(data_sprintf(data_('+%d more', 'uploadfic'), exts.length - 5)) : '');
 };
 
 /**
@@ -1606,30 +2128,30 @@ function getSetup() {
   var cards = [{
     id: 'types',
     icon: 'files',
-    label: __('File types enabled', 'uploadfic'),
+    label: data_('File types enabled', 'uploadfic'),
     value: String(enabled.length),
-    note: enabled.length ? listExts(enabled) : __('Only WordPress defaults', 'uploadfic'),
+    note: enabled.length ? listExts(enabled) : data_('Only WordPress defaults', 'uploadfic'),
     href: settingsLink('mimes')
   }, {
     id: 'size',
     icon: 'gauge',
-    label: __('Upload size limit', 'uploadfic'),
-    value: limitOn && generalBytes ? formatBytes(generalBytes) : __('Off', 'uploadfic'),
-    note: limitOn ? byRole ? __('Per-role limits on', 'uploadfic') : __('Same for every role', 'uploadfic') : __('Server limit applies', 'uploadfic'),
+    label: data_('Upload size limit', 'uploadfic'),
+    value: limitOn && generalBytes ? formatBytes(generalBytes) : data_('Off', 'uploadfic'),
+    note: limitOn ? byRole ? data_('Per-role limits on', 'uploadfic') : data_('Same for every role', 'uploadfic') : data_('Server limit applies', 'uploadfic'),
     href: settingsLink('upload_max_size')
   }, {
     id: 'roles',
     icon: 'users',
-    label: __('Role restrictions', 'uploadfic'),
-    value: restricted.length ? String(restricted.length) : __('None', 'uploadfic'),
-    note: restricted.length ? listExts(restricted) : __('Every uploader can use every type', 'uploadfic'),
+    label: data_('Role restrictions', 'uploadfic'),
+    value: restricted.length ? String(restricted.length) : data_('None', 'uploadfic'),
+    note: restricted.length ? listExts(restricted) : data_('Every uploader can use every type', 'uploadfic'),
     href: settingsLink('mimes')
   }, {
     id: 'server',
     icon: 'server',
-    label: __('Server maximum', 'uploadfic'),
-    value: serverBytes ? formatBytes(serverBytes) : __('Unknown', 'uploadfic'),
-    note: __('Set by your host in PHP', 'uploadfic'),
+    label: data_('Server maximum', 'uploadfic'),
+    value: serverBytes ? formatBytes(serverBytes) : data_('Unknown', 'uploadfic'),
+    note: data_('Set by your host in PHP', 'uploadfic'),
     href: null
   }];
 
@@ -1643,29 +2165,29 @@ function getSetup() {
 }
 var getFaqs = function getFaqs() {
   return [{
-    q: __('Why does WordPress say "Sorry, you are not allowed to upload this file type"?', 'uploadfic'),
-    a: __('Check that the type is switched on and saved, and that it isn\'t limited to roles the uploader doesn\'t have. For a custom type, WordPress also checks the file\'s content, so use the exact MIME type for that file. MDN keeps a list of common MIME types.', 'uploadfic')
+    q: data_('Why does WordPress say "Sorry, you are not allowed to upload this file type"?', 'uploadfic'),
+    a: data_('Check that the type is switched on and saved, and that it isn\'t limited to roles the uploader doesn\'t have. For a custom type, WordPress also checks the file\'s content, so use the exact MIME type for that file. MDN keeps a list of common MIME types.', 'uploadfic')
   }, {
-    q: __('Can Uploadfic raise my server\'s upload limit?', 'uploadfic'),
-    a: __('No. Uploadfic can lower the limit but not raise it above what your server accepts. To allow bigger files, ask your host to increase upload_max_filesize and post_max_size in PHP, and any web server body-size limit.', 'uploadfic')
+    q: data_('Can Uploadfic raise my server\'s upload limit?', 'uploadfic'),
+    a: data_('No. Uploadfic can lower the limit but not raise it above what your server accepts. To allow bigger files, ask your host to increase upload_max_filesize and post_max_size in PHP, and any web server body-size limit.', 'uploadfic')
   }, {
-    q: __('A user can\'t upload anything at all. Why?', 'uploadfic'),
-    a: __('Their role has no Media Library access (the upload_files capability). Uploadfic doesn\'t give roles that access. By default, Subscribers and Contributors can\'t upload files.', 'uploadfic')
+    q: data_('A user can\'t upload anything at all. Why?', 'uploadfic'),
+    a: data_('Their role has no Media Library access (the upload_files capability). Uploadfic doesn\'t give roles that access. By default, Subscribers and Contributors can\'t upload files.', 'uploadfic')
   }, {
-    q: __('Is it safe to allow SVG uploads?', 'uploadfic'),
-    a: __('SVG files can contain scripts that run when the file is opened. Only let roles you trust upload SVG: click the people icon on the SVG card and choose the roles.', 'uploadfic')
+    q: data_('Is it safe to allow SVG uploads?', 'uploadfic'),
+    a: data_('SVG files can contain scripts that run when the file is opened. Only let roles you trust upload SVG: click the people icon on the SVG card and choose the roles.', 'uploadfic')
   }, {
-    q: __('How do I add a file type that isn\'t in the list?', 'uploadfic'),
-    a: __('On the Mimes tab, click Add custom MIME, then enter the extension (for example woff2) and its MIME type (for example font/woff2). It is saved and enabled right away. Risky types such as PHP and executable files are blocked.', 'uploadfic')
+    q: data_('How do I add a file type that isn\'t in the list?', 'uploadfic'),
+    a: data_('On the Mimes tab, click Add custom MIME, then enter the extension (for example woff2) and its MIME type (for example font/woff2). It is saved and enabled right away. Risky types such as PHP and executable files are blocked.', 'uploadfic')
   }, {
-    q: __('What happens when a user has several roles with different size limits?', 'uploadfic'),
-    a: __('They get the largest of their limits. Roles without their own limit use the general limit.', 'uploadfic')
+    q: data_('What happens when a user has several roles with different size limits?', 'uploadfic'),
+    a: data_('They get the largest of their limits. Roles without their own limit use the general limit.', 'uploadfic')
   }, {
-    q: __('Do the size limits apply outside the Media Library?', 'uploadfic'),
-    a: __('Yes. Limits are checked on the server too, so they also apply to uploads through the REST API and plugins that use WordPress\'s upload handling.', 'uploadfic')
+    q: data_('Do the size limits apply outside the Media Library?', 'uploadfic'),
+    a: data_('Yes. Limits are checked on the server too, so they also apply to uploads through the REST API and plugins that use WordPress\'s upload handling.', 'uploadfic')
   }, {
-    q: __('What happens to uploaded files if I disable a type or remove the plugin?', 'uploadfic'),
-    a: __('Files already in your Media Library stay there. Only new uploads of that type are blocked.', 'uploadfic')
+    q: data_('What happens to uploaded files if I disable a type or remove the plugin?', 'uploadfic'),
+    a: data_('Files already in your Media Library stay there. Only new uploads of that type are blocked.', 'uploadfic')
   }];
 };
 
@@ -1675,24 +2197,27 @@ var getReleases = function getReleases() {
   var IMPROVED = 'improved';
   var FIX = 'fix';
   return [{
+    version: '1.0.4',
+    items: [[NEW, data_('Upload checker on the Tools tab. Drop in a file to see why WordPress refuses it, which roles can upload it, and fix it in one click.', 'uploadfic')], [NEW, data_('"Also accept" other MIME types for any file type, for files that WordPress reads as a different type (for example a ZIP-based APK). Built-in types accept their common variants out of the box.', 'uploadfic')], [FIX, data_('Built-in Office (macro and template), RAR, Access, Project and TSV types now use WordPress\'s correct MIME types.', 'uploadfic')], [FIX, data_('"Who can upload" now also applies to types that are switched off in Uploadfic, and to types WordPress lists together (such as .mov and .qt).', 'uploadfic')], [FIX, data_('Removed the DTS and Flash (SWF) types, which were mapped to the wrong or an obsolete MIME type.', 'uploadfic')], [FIX, data_('Removed an attempt to change the server\'s upload limit, which had no effect. Uploadfic can lower the limit, not raise it.', 'uploadfic')]]
+  }, {
     version: '1.0.3',
-    items: [[NEW, __('Getting Started page with a summary of your setup, step-by-step tutorials and answers to common upload problems.', 'uploadfic')], [NEW, __('Choose which user roles can upload each file type.', 'uploadfic')], [NEW, __('Set a different maximum upload size for each user role.', 'uploadfic')], [NEW, __('Size limits are also checked on the server, so they apply to REST API and plugin uploads.', 'uploadfic')], [IMPROVED, __('Redesigned Upload Max Size tab with MB/GB units, a server limit badge and a live preview of each role\'s limit.', 'uploadfic')], [IMPROVED, __('Reset asks for confirmation and resets your settings on the server.', 'uploadfic')], [IMPROVED, __('Uploadfic\'s styles and scripts load only on its own pages.', 'uploadfic')], [FIX, __('The upload size limit no longer applies when its toggle is off.', 'uploadfic')], [FIX, __('Settings always load from the server, so the settings screen no longer shows outdated values.', 'uploadfic')], [FIX, __('Settings screen text can now be translated.', 'uploadfic')]]
+    items: [[NEW, data_('Getting Started page with a summary of your setup, step-by-step tutorials and answers to common upload problems.', 'uploadfic')], [NEW, data_('Choose which user roles can upload each file type.', 'uploadfic')], [NEW, data_('Set a different maximum upload size for each user role.', 'uploadfic')], [NEW, data_('Size limits are also checked on the server, so they apply to REST API and plugin uploads.', 'uploadfic')], [IMPROVED, data_('Redesigned Upload Max Size tab with MB/GB units, a server limit badge and a live preview of each role\'s limit.', 'uploadfic')], [IMPROVED, data_('Reset asks for confirmation and resets your settings on the server.', 'uploadfic')], [IMPROVED, data_('Uploadfic\'s styles and scripts load only on its own pages.', 'uploadfic')], [FIX, data_('The upload size limit no longer applies when its toggle is off.', 'uploadfic')], [FIX, data_('Settings always load from the server, so the settings screen no longer shows outdated values.', 'uploadfic')], [FIX, data_('Settings screen text can now be translated.', 'uploadfic')]]
   }, {
     version: '1.0.2',
-    items: [[NEW, __('Add your own custom MIME types.', 'uploadfic')]]
+    items: [[NEW, data_('Add your own custom MIME types.', 'uploadfic')]]
   }, {
     version: '1.0.1',
-    items: [[NEW, __('Set a maximum upload file size.', 'uploadfic')]]
+    items: [[NEW, data_('Set a maximum upload file size.', 'uploadfic')]]
   }, {
     version: '1.0.0',
-    items: [[NEW, __('First release.', 'uploadfic')]]
+    items: [[NEW, data_('First release.', 'uploadfic')]]
   }];
 };
 var getBadgeLabel = function getBadgeLabel(type) {
   return {
-    "new": __('New', 'uploadfic'),
-    improved: __('Improved', 'uploadfic'),
-    fix: __('Fix', 'uploadfic')
+    "new": data_('New', 'uploadfic'),
+    improved: data_('Improved', 'uploadfic'),
+    fix: data_('Fix', 'uploadfic')
   }[type];
 };
 ;// ./src/js/components/GettingStarted/art.js

@@ -22,125 +22,282 @@ function uploadfic_get_settings($key = null, $default = null)
     return isset($settings[$key]) ? $settings[$key] : $default;
 }
 
-
+/**
+ * Built-in file types.
+ *
+ * `mime` is the type Uploadfic registers. `alt` lists other MIME types that
+ * PHP's content check reports for real files of this kind; uploads whose
+ * detected type is one of them are accepted too (see Hooks::check_custom_filetype).
+ * MIME types match WordPress core where core knows the extension.
+ *
+ * @return array[]
+ */
 function uploadfic_get_mime_types()
 {
+    $office_zip = ['application/zip', 'application/octet-stream'];
+
     return [
         [
-            'desc' => __('SVG Image', 'uploadfic'),
-            'mime' => 'image/svg+xml',
-            'ext' => 'svg',
+            'desc'     => __('SVG Image', 'uploadfic'),
+            'mime'     => 'image/svg+xml',
+            'ext'      => 'svg',
             'category' => 'image',
+            'alt'      => ['image/svg', 'text/xml', 'application/xml'],
         ],
         [
-            'desc' => __('Android Package', 'uploadfic'),
-            'mime' => 'application/vnd.android.package-archive',
-            'ext' => 'apk',
+            'desc'     => __('Android Package', 'uploadfic'),
+            'mime'     => 'application/vnd.android.package-archive',
+            'ext'      => 'apk',
             'category' => 'executable',
+            'alt'      => ['application/zip', 'application/java-archive', 'application/octet-stream'],
         ],
         [
-            'desc' => __('Dts Image', 'uploadfic'),
-            'mime' => 'image/jpeg',
-            'ext' => 'dts',
-            'category' => 'image',
-        ],
-        [
-            'desc' => __('JSON File', 'uploadfic'),
-            'mime' => 'application/json',
-            'ext' => 'json',
+            'desc'     => __('JSON File', 'uploadfic'),
+            'mime'     => 'application/json',
+            'ext'      => 'json',
             'category' => 'code',
+            'alt'      => ['text/plain', 'text/json'],
         ],
         [
-            'desc' => __('Cabinet File', 'uploadfic'),
-            'mime' => 'application/vnd.ms-cab-compressed',
-            'ext' => 'cab',
+            'desc'     => __('Cabinet File', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-cab-compressed',
+            'ext'      => 'cab',
             'category' => 'archive',
+            'alt'      => ['application/octet-stream'],
         ],
         [
-            'desc' => __('Word Macro-Enabled Document', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-            'ext' => 'docm',
+            'desc'     => __('Word Macro-Enabled Document', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-word.document.macroEnabled.12',
+            'ext'      => 'docm',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('Word Template', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-            'ext' => 'dotx',
+            'desc'     => __('Word Template', 'uploadfic'),
+            'mime'     => 'application/vnd.openxmlformats-officedocument.wordprocessingml.template',
+            'ext'      => 'dotx',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('Excel Binary Workbook', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            'ext' => 'xlsb',
+            'desc'     => __('Excel Binary Workbook', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-excel.sheet.binary.macroEnabled.12',
+            'ext'      => 'xlsb',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('Excel Macro-Enabled Workbook', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            'ext' => 'xlsm',
+            'desc'     => __('Excel Macro-Enabled Workbook', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-excel.sheet.macroEnabled.12',
+            'ext'      => 'xlsm',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('Excel Template', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            'ext' => 'xltx',
+            'desc'     => __('Excel Template', 'uploadfic'),
+            'mime'     => 'application/vnd.openxmlformats-officedocument.spreadsheetml.template',
+            'ext'      => 'xltx',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('PowerPoint Template', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-            'ext' => 'potx',
+            'desc'     => __('PowerPoint Template', 'uploadfic'),
+            'mime'     => 'application/vnd.openxmlformats-officedocument.presentationml.template',
+            'ext'      => 'potx',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('PowerPoint Add-in', 'uploadfic'),
-            'mime' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-            'ext' => 'ppam',
+            'desc'     => __('PowerPoint Add-in', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-powerpoint.addin.macroEnabled.12',
+            'ext'      => 'ppam',
             'category' => 'document',
+            'alt'      => $office_zip,
         ],
         [
-            'desc' => __('RAR Archive', 'uploadfic'),
-            'mime' => 'application/x-rar',
-            'ext' => 'rar',
+            'desc'     => __('RAR Archive', 'uploadfic'),
+            'mime'     => 'application/rar',
+            'ext'      => 'rar',
             'category' => 'archive',
+            'alt'      => ['application/x-rar', 'application/x-rar-compressed', 'application/vnd.rar', 'application/octet-stream'],
         ],
         [
-            'desc' => __('Access Database', 'uploadfic'),
-            'mime' => 'application/x-msaccess',
-            'ext' => 'mdb',
+            'desc'     => __('Access Database', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-access',
+            'ext'      => 'mdb',
             'category' => 'data',
+            'alt'      => ['application/x-msaccess', 'application/octet-stream'],
         ],
         [
-            'desc' => __('Project Plan', 'uploadfic'),
-            'mime' => 'application/vnd.ms-office',
-            'ext' => 'mpp',
+            'desc'     => __('Project Plan', 'uploadfic'),
+            'mime'     => 'application/vnd.ms-project',
+            'ext'      => 'mpp',
             'category' => 'document',
+            'alt'      => ['application/vnd.ms-office', 'application/x-ole-storage', 'application/octet-stream'],
         ],
         [
-            'desc' => __('QuickTime Video', 'uploadfic'),
-            'mime' => 'video/quicktime',
-            'ext' => 'qt',
+            'desc'     => __('QuickTime Video', 'uploadfic'),
+            'mime'     => 'video/quicktime',
+            'ext'      => 'qt',
             'category' => 'video',
+            'alt'      => [],
         ],
         [
-            'desc' => __('MPEG Video', 'uploadfic'),
-            'mime' => 'video/mpeg',
-            'ext' => 'mpe',
+            'desc'     => __('MPEG Video', 'uploadfic'),
+            'mime'     => 'video/mpeg',
+            'ext'      => 'mpe',
             'category' => 'video',
+            'alt'      => [],
         ],
         [
-            'desc' => __('Tab-Separated Values', 'uploadfic'),
-            'mime' => 'text/plain',
-            'ext' => 'tsv',
+            'desc'     => __('Tab-Separated Values', 'uploadfic'),
+            'mime'     => 'text/tab-separated-values',
+            'ext'      => 'tsv',
             'category' => 'data',
-        ],
-        [
-            'desc' => __('Flash Movie', 'uploadfic'),
-            'mime' => 'application/x-shockwave-flash',
-            'ext' => 'swf',
-            'category' => 'video',
+            'alt'      => ['text/plain', 'text/csv'],
         ],
     ];
+}
+
+/**
+ * Whether a MIME type is too risky to register or accept, e.g. HTML or PHP.
+ *
+ * @param  string $mime MIME type.
+ * @return bool
+ */
+function uploadfic_is_blocked_mime($mime)
+{
+    $mime = strtolower((string) $mime);
+
+    return strpos($mime, 'php') !== false || in_array($mime, [
+        'text/html', 'application/xhtml+xml', 'application/x-sh', 'application/x-msdownload',
+        'application/x-httpd-php', 'text/javascript', 'application/javascript', 'application/x-executable',
+    ], true);
+}
+
+/**
+ * Whether a string is a well-formed MIME type.
+ *
+ * @param  string $mime MIME type.
+ * @return bool
+ */
+function uploadfic_is_valid_mime($mime)
+{
+    $mime = (string) $mime;
+
+    return strlen($mime) <= 127 && (bool) preg_match('/^[a-z0-9][a-z0-9.+_-]*\/[a-z0-9][a-z0-9.+_-]*$/', $mime);
+}
+
+/**
+ * Other MIME types accepted for an extension: the built-in defaults plus the
+ * ones added in the settings ("Also accept").
+ *
+ * @param  string $ext File extension.
+ * @return string[]
+ */
+function uploadfic_get_alternate_mimes($ext)
+{
+    $alt = [];
+
+    foreach (uploadfic_get_mime_types() as $type) {
+        if ($type['ext'] === $ext && !empty($type['alt'])) {
+            $alt = $type['alt'];
+            break;
+        }
+    }
+
+    $saved = uploadfic_get_settings('mimeAlternates', []);
+    if (is_array($saved) && !empty($saved[$ext]) && is_array($saved[$ext])) {
+        $alt = array_merge($alt, array_map('strval', $saved[$ext]));
+    }
+
+    return array_values(array_unique(array_filter($alt, function ($mime) {
+        return uploadfic_is_valid_mime($mime) && !uploadfic_is_blocked_mime($mime);
+    })));
+}
+
+/**
+ * Validate the "Also accept" map: { ext: [mime, ...] }.
+ * Malformed or risky MIME types are dropped, and so are empty lists.
+ *
+ * @param  mixed $map Raw map from the settings screen.
+ * @return array
+ */
+function uploadfic_validate_mime_alternates($map)
+{
+    if (!is_array($map)) {
+        return [];
+    }
+
+    $clean = [];
+
+    foreach ($map as $ext => $mimes) {
+        $ext = strtolower((string) $ext);
+        if (!preg_match('/^[a-z0-9]{1,10}$/', $ext) || !is_array($mimes)) {
+            continue;
+        }
+
+        $list = [];
+        foreach ($mimes as $mime) {
+            $mime = strtolower(trim((string) $mime));
+            if (uploadfic_is_valid_mime($mime) && !uploadfic_is_blocked_mime($mime) && !in_array($mime, $list, true)) {
+                $list[] = $mime;
+            }
+        }
+
+        if (!empty($list)) {
+            $clean[$ext] = array_slice($list, 0, 20);
+        }
+    }
+
+    return $clean;
+}
+
+/**
+ * The MIME type PHP detects from a file's content, or false when it can't tell.
+ *
+ * @param  string $file Path to the file.
+ * @return string|false
+ */
+function uploadfic_detect_mime($file)
+{
+    if (!is_readable($file) || !function_exists('finfo_open')) {
+        return false;
+    }
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime  = $finfo ? finfo_file($finfo, $file) : false;
+    if ($finfo) {
+        finfo_close($finfo);
+    }
+
+    return is_string($mime) && $mime !== '' ? strtolower($mime) : false;
+}
+
+/**
+ * Remove an extension from a MIME list, including from combined keys that
+ * WordPress core uses, such as `mov|qt`.
+ *
+ * @param  array  $mimes Extension pattern => MIME type.
+ * @param  string $ext   Extension to remove.
+ * @return array
+ */
+function uploadfic_remove_ext_from_mimes($mimes, $ext)
+{
+    foreach ($mimes as $pattern => $mime) {
+        $exts = explode('|', (string) $pattern);
+        if (!in_array($ext, $exts, true)) {
+            continue;
+        }
+
+        unset($mimes[$pattern]);
+        $rest = array_diff($exts, [$ext]);
+        if (!empty($rest)) {
+            $mimes[implode('|', $rest)] = $mime;
+        }
+    }
+
+    return $mimes;
 }
 
 /**
@@ -204,11 +361,11 @@ function uploadfic_validate_custom_mimes($list)
             /* translators: %s: file extension */
             return [[], sprintf(__('The extension .%s already exists.', 'uploadfic'), $ext)];
         }
-        if (strlen($mime) > 127 || !preg_match('/^[a-z0-9][a-z0-9.+_-]*\/[a-z0-9][a-z0-9.+_-]*$/', $mime)) {
+        if (!uploadfic_is_valid_mime($mime)) {
             /* translators: %s: MIME type */
             return [[], sprintf(__('Invalid MIME type: %s', 'uploadfic'), $mime)];
         }
-        if (strpos($mime, 'php') !== false || in_array($mime, ['text/html', 'application/xhtml+xml', 'application/x-sh', 'application/x-msdownload'], true)) {
+        if (uploadfic_is_blocked_mime($mime)) {
             /* translators: %s: MIME type */
             return [[], sprintf(__('The MIME type %s is not allowed for security reasons.', 'uploadfic'), $mime)];
         }
@@ -405,23 +562,61 @@ function uploadfic_get_upload_limit_bytes($user = null)
         return false;
     }
 
-    if (true === uploadfic_get_settings('uploadMaxFileSizeByRole', false)) {
-        $user   = uploadfic_resolve_user($user);
-        $limits = (array) uploadfic_get_settings('uploadMaxFileSizeLimitByRole', []);
-        $best   = false;
+    $user = uploadfic_resolve_user($user);
+    $best = false;
 
-        foreach ($user ? (array) $user->roles : [] as $role) {
-            $bytes = isset($limits[$role]) ? uploadfic_parse_size_to_bytes($limits[$role]) : false;
-            if (false !== $bytes && (false === $best || $bytes > $best)) {
-                $best = $bytes;
-            }
-        }
-
-        if (false !== $best) {
-            return $best;
+    foreach ($user ? (array) $user->roles : [] as $role) {
+        $bytes = uploadfic_get_role_own_limit_bytes($role);
+        if (false !== $bytes && (false === $best || $bytes > $best)) {
+            $best = $bytes;
         }
     }
 
+    return false !== $best ? $best : uploadfic_get_general_limit_bytes();
+}
+
+/**
+ * A role's own size limit, in bytes: false when per-role limits are off or the
+ * role has none (it then uses the general limit).
+ *
+ * @param  string $role Role key.
+ * @return int|false
+ */
+function uploadfic_get_role_own_limit_bytes($role)
+{
+    if (true !== uploadfic_get_settings('uploadMaxFileSizeByRole', false)) {
+        return false;
+    }
+
+    $limits = (array) uploadfic_get_settings('uploadMaxFileSizeLimitByRole', []);
+
+    return isset($limits[$role]) ? uploadfic_parse_size_to_bytes($limits[$role]) : false;
+}
+
+/**
+ * The size limit for one role, in bytes, or false when the limit is off.
+ *
+ * @param  string $role Role key.
+ * @return int|false
+ */
+function uploadfic_get_role_limit_bytes($role)
+{
+    if (true !== uploadfic_get_settings('uploadMaxFileSizeLimitStatus', false)) {
+        return false;
+    }
+
+    $own = uploadfic_get_role_own_limit_bytes($role);
+
+    return false !== $own ? $own : uploadfic_get_general_limit_bytes();
+}
+
+/**
+ * The general size limit, in bytes (ignores the on/off toggle).
+ *
+ * @return int|false
+ */
+function uploadfic_get_general_limit_bytes()
+{
     // '2MB' matches the value the settings screen shows when none is saved.
     $stored = uploadfic_get_settings('uploadMaxFileSizeLimit', '');
     if ($stored === '' || $stored === null) {

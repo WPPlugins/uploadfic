@@ -125,6 +125,17 @@ export const getReleases = () => {
 
     return [
         {
+            version: '1.0.4',
+            items: [
+                [NEW, __('Upload checker on the Tools tab. Drop in a file to see why WordPress refuses it, which roles can upload it, and fix it in one click.', 'uploadfic')],
+                [NEW, __('"Also accept" other MIME types for any file type, for files that WordPress reads as a different type (for example a ZIP-based APK). Built-in types accept their common variants out of the box.', 'uploadfic')],
+                [FIX, __('Built-in Office (macro and template), RAR, Access, Project and TSV types now use WordPress\'s correct MIME types.', 'uploadfic')],
+                [FIX, __('"Who can upload" now also applies to types that are switched off in Uploadfic, and to types WordPress lists together (such as .mov and .qt).', 'uploadfic')],
+                [FIX, __('Removed the DTS and Flash (SWF) types, which were mapped to the wrong or an obsolete MIME type.', 'uploadfic')],
+                [FIX, __('Removed an attempt to change the server\'s upload limit, which had no effect. Uploadfic can lower the limit, not raise it.', 'uploadfic')],
+            ],
+        },
+        {
             version: '1.0.3',
             items: [
                 [NEW, __('Getting Started page with a summary of your setup, step-by-step tutorials and answers to common upload problems.', 'uploadfic')],

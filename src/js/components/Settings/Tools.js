@@ -1,6 +1,7 @@
 const { useContext } = wp.element;
 
 import SettingsContext from "../../Contexts/SettingsContext";
+import UploadChecker from "./UploadChecker";
 
 export default function Tools() {
 	const { handleResetSettings } = useContext(SettingsContext);
@@ -12,6 +13,13 @@ export default function Tools() {
 				<span>{wp.i18n.__('Tools', 'uploadfic')}</span>
 			</div>
 			<div className="settings-content">
+				<div className="settings-field">
+					<h4 className="settings-field-label">{wp.i18n.__('Upload checker', 'uploadfic')}</h4>
+					<div className="settings-field-content">
+						<UploadChecker />
+					</div>
+				</div>
+
 				{/* reset data start here */}
 				<div className="settings-field">
 					<h4 className="settings-field-label">{wp.i18n.__('Reset Data', 'uploadfic')}</h4>

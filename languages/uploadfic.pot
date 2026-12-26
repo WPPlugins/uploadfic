@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Uploadfic - Upload Any Mime Types 1.0.3\n"
+"Project-Id-Version: Uploadfic - Upload Any Mime Types 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/uploadfic\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T12:12:37+00:00\n"
+"POT-Creation-Date: 2026-12-26T05:08:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: uploadfic\n"
@@ -79,143 +79,149 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: includes/Ajax.php:32
-#: includes/Ajax.php:58
+#: includes/Ajax.php:34
+#: includes/Ajax.php:143
+#: includes/Ajax.php:169
 msgid "Invalid nonce"
 msgstr ""
 
-#: includes/Ajax.php:36
-#: includes/Ajax.php:62
+#: includes/Ajax.php:37
+msgid "You do not have permission to check files."
+msgstr ""
+
+#: includes/Ajax.php:45
+msgid "This file is larger than your server accepts, so it could not be checked."
+msgstr ""
+
+#: includes/Ajax.php:46
+msgid "The file could not be read. Please try again."
+msgstr ""
+
+#: includes/Ajax.php:147
+#: includes/Ajax.php:173
 msgid "You do not have permission to get tables"
 msgstr ""
 
 #. translators: %s: entered size
-#: includes/Ajax.php:84
+#: includes/Ajax.php:195
 msgid "Invalid upload size limit: %s. Use a number with MB or GB, e.g. 50MB."
 msgstr ""
 
-#: includes/functions.php:30
+#: includes/functions.php:41
 msgid "SVG Image"
 msgstr ""
 
-#: includes/functions.php:36
+#: includes/functions.php:48
 msgid "Android Package"
 msgstr ""
 
-#: includes/functions.php:42
-msgid "Dts Image"
-msgstr ""
-
-#: includes/functions.php:48
+#: includes/functions.php:55
 msgid "JSON File"
 msgstr ""
 
-#: includes/functions.php:54
+#: includes/functions.php:62
 msgid "Cabinet File"
 msgstr ""
 
-#: includes/functions.php:60
+#: includes/functions.php:69
 msgid "Word Macro-Enabled Document"
 msgstr ""
 
-#: includes/functions.php:66
+#: includes/functions.php:76
 msgid "Word Template"
 msgstr ""
 
-#: includes/functions.php:72
+#: includes/functions.php:83
 msgid "Excel Binary Workbook"
 msgstr ""
 
-#: includes/functions.php:78
+#: includes/functions.php:90
 msgid "Excel Macro-Enabled Workbook"
 msgstr ""
 
-#: includes/functions.php:84
+#: includes/functions.php:97
 msgid "Excel Template"
 msgstr ""
 
-#: includes/functions.php:90
+#: includes/functions.php:104
 msgid "PowerPoint Template"
 msgstr ""
 
-#: includes/functions.php:96
+#: includes/functions.php:111
 msgid "PowerPoint Add-in"
 msgstr ""
 
-#: includes/functions.php:102
+#: includes/functions.php:118
 msgid "RAR Archive"
 msgstr ""
 
-#: includes/functions.php:108
+#: includes/functions.php:125
 msgid "Access Database"
 msgstr ""
 
-#: includes/functions.php:114
+#: includes/functions.php:132
 msgid "Project Plan"
 msgstr ""
 
-#: includes/functions.php:120
+#: includes/functions.php:139
 msgid "QuickTime Video"
 msgstr ""
 
-#: includes/functions.php:126
+#: includes/functions.php:146
 msgid "MPEG Video"
 msgstr ""
 
-#: includes/functions.php:132
+#: includes/functions.php:153
 msgid "Tab-Separated Values"
 msgstr ""
 
-#: includes/functions.php:138
-msgid "Flash Movie"
-msgstr ""
-
-#: includes/functions.php:189
+#: includes/functions.php:346
 msgid "Invalid custom MIME entry."
 msgstr ""
 
 #. translators: %s: file extension
-#: includes/functions.php:197
+#: includes/functions.php:354
 msgid "Invalid extension: %s"
 msgstr ""
 
 #. translators: %s: file extension
-#: includes/functions.php:201
+#: includes/functions.php:358
 msgid "The extension .%s is not allowed for security reasons."
 msgstr ""
 
 #. translators: %s: file extension
-#: includes/functions.php:205
+#: includes/functions.php:362
 msgid "The extension .%s already exists."
 msgstr ""
 
 #. translators: %s: MIME type
-#: includes/functions.php:209
+#: includes/functions.php:366
 msgid "Invalid MIME type: %s"
 msgstr ""
 
 #. translators: %s: MIME type
-#: includes/functions.php:213
+#: includes/functions.php:370
 msgid "The MIME type %s is not allowed for security reasons."
 msgstr ""
 
-#: includes/functions.php:223
-#: assets/js/admin.js:566
+#: includes/functions.php:380
+#: assets/js/admin.js:606
+#: assets/js/admin.js:1254
 msgid "File"
 msgstr ""
 
 #. translators: 1: user role name, 2: entered size
-#: includes/functions.php:381
+#: includes/functions.php:538
 msgid "Invalid upload size for %1$s: %2$s. Use a number with MB or GB, e.g. 50MB."
 msgstr ""
 
 #. translators: %s: maximum upload size, e.g. 2 MB
-#: includes/Hooks.php:141
+#: includes/Hooks.php:168
 msgid "This file is too large. The maximum upload size for your account is %s."
 msgstr ""
 
 #. translators: 1: configured limit, 2: actual server limit
-#: includes/Hooks.php:191
+#: includes/Hooks.php:206
 msgid "Uploadfic: your configured upload limit (%1$s) exceeds what this server currently allows (%2$s). Update upload_max_filesize and post_max_size in php.ini, and any web server body-size limit (Apache LimitRequestBody / mod_security SecRequestBodyLimit, or Nginx client_max_body_size), then reload the server."
 msgstr ""
 
@@ -224,445 +230,422 @@ msgid "Uploadfic  Settings"
 msgstr ""
 
 #: assets/js/admin.js:36
-#: assets/js/admin.js:696
+#: assets/js/admin.js:745
+#: assets/js/admin.js:806
 msgid "Save"
 msgstr ""
 
-#: assets/js/admin.js:529
+#: assets/js/admin.js:569
 msgid "Edit custom MIME type"
 msgstr ""
 
-#: assets/js/admin.js:529
+#: assets/js/admin.js:569
 msgid "Add custom MIME type"
 msgstr ""
 
-#: assets/js/admin.js:536
+#: assets/js/admin.js:576
 msgid "Update"
 msgstr ""
 
-#: assets/js/admin.js:536
+#: assets/js/admin.js:576
 msgid "Add"
 msgstr ""
 
-#: assets/js/admin.js:537
+#: assets/js/admin.js:577
 msgid "Extension (e.g. webp)"
 msgstr ""
 
-#: assets/js/admin.js:537
+#: assets/js/admin.js:577
 msgid "MIME type (e.g. image/webp)"
 msgstr ""
 
-#: assets/js/admin.js:537
+#: assets/js/admin.js:577
 msgid "Description"
 msgstr ""
 
-#: assets/js/admin.js:547
+#: assets/js/admin.js:587
 msgid "Extension must be 1-10 letters or numbers."
 msgstr ""
 
-#: assets/js/admin.js:551
+#: assets/js/admin.js:591
+#: assets/js/admin.js:817
 msgid "Enter a valid MIME type, e.g. image/webp."
 msgstr ""
 
-#: assets/js/admin.js:560
+#: assets/js/admin.js:600
 msgid "This extension already exists."
 msgstr ""
 
-#: assets/js/admin.js:618
+#: assets/js/admin.js:664
 msgid "Delete this custom type?"
 msgstr ""
 
-#: assets/js/admin.js:622
-#: assets/js/admin.js:827
+#: assets/js/admin.js:668
+#: assets/js/admin.js:963
 msgid "Delete"
 msgstr ""
 
-#: assets/js/admin.js:685
+#: assets/js/admin.js:734
 msgid "no Media Library access"
 msgstr ""
 
-#: assets/js/admin.js:689
+#: assets/js/admin.js:738
 msgid "Who can upload this type?"
 msgstr ""
 
-#: assets/js/admin.js:697
+#: assets/js/admin.js:746
 msgid "Only users with a checked role can upload this file type. Leave every role unchecked to allow anyone who can upload files."
 msgstr ""
 
-#: assets/js/admin.js:757
+#: assets/js/admin.js:794
+msgid "Always accepted:"
+msgstr ""
+
+#: assets/js/admin.js:799
+msgid "Also accept these MIME types"
+msgstr ""
+
+#: assets/js/admin.js:807
+msgid "One per line. Use this when WordPress reads a real file as a different type and refuses it. The Upload checker on the Tools tab shows the type it reads."
+msgstr ""
+
+#: assets/js/admin.js:875
 msgid "Mimes Settings"
 msgstr ""
 
-#: assets/js/admin.js:765
+#: assets/js/admin.js:883
 msgid "Add custom MIME"
 msgstr ""
 
-#: assets/js/admin.js:800
-#: assets/js/admin.js:801
+#: assets/js/admin.js:921
+#: assets/js/admin.js:922
 msgid "Who can upload"
 msgstr ""
 
-#: assets/js/admin.js:813
+#: assets/js/admin.js:934
+msgid "Also accept"
+msgstr ""
+
+#: assets/js/admin.js:935
+msgid "Also accept other MIME types"
+msgstr ""
+
+#: assets/js/admin.js:949
 msgid "Edit"
 msgstr ""
 
-#: assets/js/admin.js:870
+#: assets/js/admin.js:1009
 msgid "Who can upload:"
 msgstr ""
 
-#: assets/js/admin.js:873
+#: assets/js/admin.js:1012
 msgid "Everyone"
 msgstr ""
 
-#: assets/js/admin.js:883
+#: assets/js/admin.js:1022
 msgid "Custom"
 msgstr ""
 
-#: assets/js/admin.js:898
-#: assets/js/admin.js:1279
+#: assets/js/admin.js:1219
+msgid "The file could not be checked."
+msgstr ""
+
+#: assets/js/admin.js:1222
+msgid "The file could not be checked. It may be larger than your server accepts."
+msgstr ""
+
+#. translators: 1: MIME type, 2: file extension
+#: assets/js/admin.js:1244
+msgid ".%2$s files detected as %1$s are now accepted."
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1249
+msgid ".%s is now enabled."
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1261
+msgid ".%s was added as a custom type and enabled."
+msgstr ""
+
+#. translators: 1: MIME type, 2: file extension
+#: assets/js/admin.js:1266
+msgid "Also accept %1$s for .%2$s"
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1268
+msgid "Enable .%s"
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1270
+msgid "Add .%s as a custom type"
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1283
+msgid ".%s files are blocked for security reasons and can't be allowed."
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1287
+msgid "WordPress doesn't know .%s files. Add it as a custom type to allow it."
+msgstr ""
+
+#. translators: %s: file extension
+#: assets/js/admin.js:1291
+msgid ".%s is in Uploadfic's list but switched off."
+msgstr ""
+
+#: assets/js/admin.js:1295
+msgid "WordPress reads this file as %1$s, but expects %2$s, so it says \"Sorry, you are not allowed to upload this file type.\""
+msgstr ""
+
+#: assets/js/admin.js:1295
+msgid "WordPress rejected this file, and your server can't tell its real type."
+msgstr ""
+
+#: assets/js/admin.js:1297
+msgid "This file can be uploaded. Check below which roles can upload it."
+msgstr ""
+
+#: assets/js/admin.js:1331
+msgid "Checking…"
+msgstr ""
+
+#: assets/js/admin.js:1331
+msgid "Drop a file here, or click to choose one"
+msgstr ""
+
+#: assets/js/admin.js:1331
+msgid "See why a file is refused and fix it in one click. The file is only checked, never saved."
+msgstr ""
+
+#: assets/js/admin.js:1351
+msgid "Check another file"
+msgstr ""
+
+#: assets/js/admin.js:1353
+msgid "Detected type"
+msgstr ""
+
+#: assets/js/admin.js:1353
+msgid "unknown"
+msgstr ""
+
+#: assets/js/admin.js:1353
+msgid "Expected type"
+msgstr ""
+
+#: assets/js/admin.js:1353
+msgid "Also accepted"
+msgstr ""
+
+#: assets/js/admin.js:1357
+msgid "Size"
+msgstr ""
+
+#: assets/js/admin.js:1357
+msgid "server max %s"
+msgstr ""
+
+#: assets/js/admin.js:1361
+msgid "Only do this if you trust the file. It tells WordPress that this content is fine for this extension."
+msgstr ""
+
+#: assets/js/admin.js:1375
+msgid "Check again"
+msgstr ""
+
+#: assets/js/admin.js:1377
+#: assets/js/admin.js:1713
+msgid "Role"
+msgstr ""
+
+#: assets/js/admin.js:1377
+msgid "Can upload this file?"
+msgstr ""
+
+#: assets/js/admin.js:1380
+msgid "Yes"
+msgstr ""
+
+#: assets/js/admin.js:1384
+msgid "No: this type isn't allowed for this role"
+msgstr ""
+
+#: assets/js/admin.js:1387
+msgid "No: the file's content doesn't match its type"
+msgstr ""
+
+#. translators: %s: size limit
+#: assets/js/admin.js:1391
+msgid "No: larger than this role's limit (%s)"
+msgstr ""
+
+#: assets/js/admin.js:1414
+#: assets/js/admin.js:1801
 msgid "Tools"
 msgstr ""
 
-#: assets/js/admin.js:904
+#: assets/js/admin.js:1420
+msgid "Upload checker"
+msgstr ""
+
+#: assets/js/admin.js:1426
 msgid "Reset Data"
 msgstr ""
 
-#: assets/js/admin.js:912
-#: assets/js/admin.js:1373
+#: assets/js/admin.js:1434
+#: assets/js/admin.js:1895
 msgid "Reset"
 msgstr ""
 
-#: assets/js/admin.js:914
+#: assets/js/admin.js:1436
 msgid "Reset all settings to default."
 msgstr ""
 
-#: assets/js/admin.js:995
+#: assets/js/admin.js:1517
 msgid "unit"
 msgstr ""
 
-#: assets/js/admin.js:995
+#: assets/js/admin.js:1517
 msgid "Unit"
 msgstr ""
 
-#: assets/js/admin.js:1095
+#: assets/js/admin.js:1617
 msgid "Enter a number above 0"
 msgstr ""
 
 #. translators: %s: general upload limit, e.g. 2 MB
-#: assets/js/admin.js:1101
+#: assets/js/admin.js:1623
 msgid "%s (general limit)"
 msgstr ""
 
-#: assets/js/admin.js:1101
+#: assets/js/admin.js:1623
 msgid "General limit"
 msgstr ""
 
-#: assets/js/admin.js:1106
+#: assets/js/admin.js:1628
 msgid "Your server does not accept larger files."
 msgstr ""
 
 #. translators: %s: server upload limit, e.g. 64 MB
-#: assets/js/admin.js:1108
+#: assets/js/admin.js:1630
 msgid "%s (server maximum)"
 msgstr ""
 
-#: assets/js/admin.js:1120
+#: assets/js/admin.js:1642
 msgid "Upload Max File Size Settings"
 msgstr ""
 
-#: assets/js/admin.js:1126
+#: assets/js/admin.js:1648
 msgid "Enable/Disable Max File Size"
 msgstr ""
 
-#: assets/js/admin.js:1137
+#: assets/js/admin.js:1659
 msgid "Enable or disable the max file size limit."
 msgstr ""
 
-#: assets/js/admin.js:1141
-#: assets/js/admin.js:1148
+#: assets/js/admin.js:1663
+#: assets/js/admin.js:1670
 msgid "Upload Size Limit"
 msgstr ""
 
 #. translators: %s: server upload limit, e.g. 64 MB
-#: assets/js/admin.js:1158
+#: assets/js/admin.js:1680
 msgid "Server limit: %s"
 msgstr ""
 
-#: assets/js/admin.js:1160
+#: assets/js/admin.js:1682
 msgid "Enter a number above 0."
 msgstr ""
 
 #. translators: %s: server upload limit, e.g. 64 MB
-#: assets/js/admin.js:1163
+#: assets/js/admin.js:1685
 msgid "This is more than your server accepts, so uploads stay limited to %s. Ask your host to raise upload_max_filesize and post_max_size."
 msgstr ""
 
-#: assets/js/admin.js:1165
+#: assets/js/admin.js:1687
 msgid "Applies to everyone without a role limit below, including visitors uploading through forms."
 msgstr ""
 
-#: assets/js/admin.js:1165
+#: assets/js/admin.js:1687
 msgid "Maximum file size anyone can upload. Uploadfic can lower your server limit but not raise it."
 msgstr ""
 
-#: assets/js/admin.js:1169
+#: assets/js/admin.js:1691
 msgid "Limit By User Role"
 msgstr ""
 
-#: assets/js/admin.js:1180
+#: assets/js/admin.js:1702
 msgid "Give user roles their own maximum file size."
 msgstr ""
 
-#: assets/js/admin.js:1185
+#: assets/js/admin.js:1707
 msgid "Upload size limit by user role"
 msgstr ""
 
-#: assets/js/admin.js:1191
-msgid "Role"
-msgstr ""
-
-#: assets/js/admin.js:1193
+#: assets/js/admin.js:1715
 msgid "Max file size"
 msgstr ""
 
-#: assets/js/admin.js:1195
+#: assets/js/admin.js:1717
 msgid "Users can upload"
 msgstr ""
 
-#: assets/js/admin.js:1206
+#: assets/js/admin.js:1728
 msgid "No Media Library access"
 msgstr ""
 
-#: assets/js/admin.js:1210
+#: assets/js/admin.js:1732
 msgid "General"
 msgstr ""
 
 #. translators: %s: user role name, e.g. Editor
-#: assets/js/admin.js:1212
+#: assets/js/admin.js:1734
 msgid "Max file size for %s"
 msgstr ""
 
-#: assets/js/admin.js:1224
+#: assets/js/admin.js:1746
 msgid "Leave a role empty to use the general limit. A user with several roles gets the largest of their limits."
 msgstr ""
 
-#: assets/js/admin.js:1230
+#: assets/js/admin.js:1752
 msgid "Hide roles without Media Library access"
 msgstr ""
 
 #. translators: %d: number of hidden roles
-#: assets/js/admin.js:1231
+#: assets/js/admin.js:1753
 msgid "Show %d more roles (no Media Library access)"
 msgstr ""
 
-#: assets/js/admin.js:1271
+#: assets/js/admin.js:1793
 msgid "Mimes"
 msgstr ""
 
-#: assets/js/admin.js:1275
+#: assets/js/admin.js:1797
 msgid "Upload Max Size"
 msgstr ""
 
-#: assets/js/admin.js:1352
+#: assets/js/admin.js:1874
 msgid "Settings saved successfully."
 msgstr ""
 
-#: assets/js/admin.js:1357
+#: assets/js/admin.js:1879
 msgid "Could not save settings."
 msgstr ""
 
-#: assets/js/admin.js:1371
+#: assets/js/admin.js:1893
 msgid "Reset all settings to default? Your enabled MIME types, custom MIME types and upload size settings will be removed."
 msgstr ""
 
-#: assets/js/admin.js:1374
+#: assets/js/admin.js:1896
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/admin.js:1383
+#: assets/js/admin.js:1905
 msgid "Settings Reset successfully."
-msgstr ""
-
-#: assets/js/admin.js:1580
-msgid "+%d more"
-msgstr ""
-
-#: assets/js/admin.js:1609
-msgid "File types enabled"
-msgstr ""
-
-#: assets/js/admin.js:1611
-msgid "Only WordPress defaults"
-msgstr ""
-
-#: assets/js/admin.js:1616
-msgid "Upload size limit"
-msgstr ""
-
-#: assets/js/admin.js:1617
-msgid "Off"
-msgstr ""
-
-#: assets/js/admin.js:1618
-msgid "Per-role limits on"
-msgstr ""
-
-#: assets/js/admin.js:1618
-msgid "Same for every role"
-msgstr ""
-
-#: assets/js/admin.js:1618
-msgid "Server limit applies"
-msgstr ""
-
-#: assets/js/admin.js:1623
-msgid "Role restrictions"
-msgstr ""
-
-#: assets/js/admin.js:1624
-msgid "None"
-msgstr ""
-
-#: assets/js/admin.js:1625
-msgid "Every uploader can use every type"
-msgstr ""
-
-#: assets/js/admin.js:1630
-msgid "Server maximum"
-msgstr ""
-
-#: assets/js/admin.js:1631
-msgid "Unknown"
-msgstr ""
-
-#: assets/js/admin.js:1632
-msgid "Set by your host in PHP"
-msgstr ""
-
-#: assets/js/admin.js:1646
-msgid "Why does WordPress say \"Sorry, you are not allowed to upload this file type\"?"
-msgstr ""
-
-#: assets/js/admin.js:1647
-msgid "Check that the type is switched on and saved, and that it isn't limited to roles the uploader doesn't have. For a custom type, WordPress also checks the file's content, so use the exact MIME type for that file. MDN keeps a list of common MIME types."
-msgstr ""
-
-#: assets/js/admin.js:1649
-msgid "Can Uploadfic raise my server's upload limit?"
-msgstr ""
-
-#: assets/js/admin.js:1650
-msgid "No. Uploadfic can lower the limit but not raise it above what your server accepts. To allow bigger files, ask your host to increase upload_max_filesize and post_max_size in PHP, and any web server body-size limit."
-msgstr ""
-
-#: assets/js/admin.js:1652
-msgid "A user can't upload anything at all. Why?"
-msgstr ""
-
-#: assets/js/admin.js:1653
-msgid "Their role has no Media Library access (the upload_files capability). Uploadfic doesn't give roles that access. By default, Subscribers and Contributors can't upload files."
-msgstr ""
-
-#: assets/js/admin.js:1655
-msgid "Is it safe to allow SVG uploads?"
-msgstr ""
-
-#: assets/js/admin.js:1656
-msgid "SVG files can contain scripts that run when the file is opened. Only let roles you trust upload SVG: click the people icon on the SVG card and choose the roles."
-msgstr ""
-
-#: assets/js/admin.js:1658
-msgid "How do I add a file type that isn't in the list?"
-msgstr ""
-
-#: assets/js/admin.js:1659
-msgid "On the Mimes tab, click Add custom MIME, then enter the extension (for example woff2) and its MIME type (for example font/woff2). It is saved and enabled right away. Risky types such as PHP and executable files are blocked."
-msgstr ""
-
-#: assets/js/admin.js:1661
-msgid "What happens when a user has several roles with different size limits?"
-msgstr ""
-
-#: assets/js/admin.js:1662
-msgid "They get the largest of their limits. Roles without their own limit use the general limit."
-msgstr ""
-
-#: assets/js/admin.js:1664
-msgid "Do the size limits apply outside the Media Library?"
-msgstr ""
-
-#: assets/js/admin.js:1665
-msgid "Yes. Limits are checked on the server too, so they also apply to uploads through the REST API and plugins that use WordPress's upload handling."
-msgstr ""
-
-#: assets/js/admin.js:1667
-msgid "What happens to uploaded files if I disable a type or remove the plugin?"
-msgstr ""
-
-#: assets/js/admin.js:1668
-msgid "Files already in your Media Library stay there. Only new uploads of that type are blocked."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Getting Started page with a summary of your setup, step-by-step tutorials and answers to common upload problems."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Choose which user roles can upload each file type."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Set a different maximum upload size for each user role."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Size limits are also checked on the server, so they apply to REST API and plugin uploads."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Redesigned Upload Max Size tab with MB/GB units, a server limit badge and a live preview of each role's limit."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Reset asks for confirmation and resets your settings on the server."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Uploadfic's styles and scripts load only on its own pages."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "The upload size limit no longer applies when its toggle is off."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Settings always load from the server, so the settings screen no longer shows outdated values."
-msgstr ""
-
-#: assets/js/admin.js:1679
-msgid "Settings screen text can now be translated."
-msgstr ""
-
-#: assets/js/admin.js:1682
-msgid "Add your own custom MIME types."
-msgstr ""
-
-#: assets/js/admin.js:1685
-msgid "Set a maximum upload file size."
-msgstr ""
-
-#: assets/js/admin.js:1688
-msgid "First release."
-msgstr ""
-
-#: assets/js/admin.js:1693
-msgid "New"
-msgstr ""
-
-#: assets/js/admin.js:1694
-msgid "Improved"
-msgstr ""
-
-#: assets/js/admin.js:1695
-msgid "Fix"
 msgstr ""
